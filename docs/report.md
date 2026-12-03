@@ -4,13 +4,13 @@
 ### **The GM-PC**
 ##### **Your Eternal GM**
 
-![Project Logo](Logo_BlackCable.png)
+![Project Logo](report-images/Logo-BlackCable.png)
 
 Joshua Burick, Sheldon Deal, JohnMichael Ross, Henry Tan
 
 ---
 
-# Section 2: Introduction
+## Section 2: Introduction
 
 This product is a web-hosted AI that should serve to eliminate the necessity of the 'Game Master' (GM) role for the Table-Top Role-Playing Game (TTRPG) 'Lasers and Feelings' by taking on the responsibilities of said role, thus reducing the time and stress that would be required of an individual in planning and tracking a campaign session. 
 
@@ -36,7 +36,7 @@ Given the nature of this product, some additional clarification and background o
 
 ---
 
-# Section 3: Representative Tasks
+## Section 3: Representative Tasks
 
 The following items are the representative tasks for the GM-PC, and they serve as a descriptive benchmark to validate the successful completion of this product. Collectively, they represent every reasonable goal a typical user might have, as well as their general interactions with this product when undertaking their chosen course of action. In this case, such actions largely involve the creation of a game of 'Lasers and Feelings' and engaging with the game's world in the form of actions. Thus, the fully-realized GM-PC will have the functionality and features required as to be capable of accomodating for each of the following tasks:
 
@@ -124,7 +124,7 @@ The following items are the representative tasks for the GM-PC, and they serve a
 
 ---
 
-# Section 4: Related Work
+## Section 4: Related Work
 
 Recognizing this product is not created in isolation, there are several other products and services which are either direct competitors within the field of artificial TTRPG GMs or serve as inspiration with regard to specific components or mechanics. Highlighting and analyzing such products allows for good faith emulation as well as clarity in where this product may differentiate itself and develop its own identity. Below is a curated selection of works for the purpose of analyzing, comparing, and contrasting:
 

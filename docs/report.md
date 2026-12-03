@@ -1,6 +1,6 @@
 # Capstone Team Report
 
-# Section 1: Cover Page
+## Section 1: Cover Page
 ### **The GM-PC**
 ##### **Your Eternal GM**
 
@@ -12,22 +12,26 @@ Joshua Burick, Sheldon Deal, JohnMichael Ross, Henry Tan
 
 ## Section 2: Introduction
 
-This product is a web-hosted AI that should serve to eliminate the necessity of the 'Game Master' (GM) role for the Table-Top Role-Playing Game (TTRPG) 'Lasers and Feelings' by taking on the responsibilities of said role, thus reducing the time and stress that would be required of an individual in planning and tracking a campaign session. 
+This product is a web-hosted service that should eliminate the necessity of the 'Game Master' (GM) role for the Table-Top Role-Playing Game (TTRPG) 'Lasers and Feelings'. A small, local LLM is used to fulfill the responsibilities of a GM, thus reducing the time and stress that would be required of an individual in planning and tracking a campaign session. 
 
 
 > [!IMPORTANT]
-> **INSTRUCTOR COMMENT — ACTION REQUIRED**
+> **~~INSTRUCTOR COMMENT — ACTION REQUIRED~~**
 >
-> Really long sentence.  Also this is not just an AI - it is an AI facilitated lasers and feelings game.
+> ~~Really long sentence.  Also this is not just an AI - it is an AI facilitated lasers and feelings game.~~
+>
+> **CHANGES MADE - PLEASE REVIEW**
 
 
-With this, we aim to serve a number of existing or potential players with an emphasis on those who want to take a break from being the designated GM but whose players aren't willing to serve as a substitute, those who want to start a campaign but aren't confident enough in the rules or their improvisational abilities to try hosting the game, or those groups who can barely manage to schedule a session together let alone have someone plan anything substantial.
+With this, we aim to serve a number of existing or potential players with an emphasis on those who want to take a break from being the designated GM but whose players aren't willing to serve as a substitute. We additionally plan to cater towards those who want to start a campaign but aren't confident enough in the rules or their improvisational abilities to try hosting the game and groups who can barely manage to schedule a session together, let alone have someone plan anything substantial.
 
 
 > [!IMPORTANT]
-> **INSTRUCTOR COMMENT — ACTION REQUIRED**
+> **~~INSTRUCTOR COMMENT — ACTION REQUIRED~~**
 >
-> this one is also long ok here - can leave as is
+> ~~this one is also long ok here - can leave as is~~
+>
+> **CHANGES MADE - PLEASE REVIEW**
 
 
 Utilizing this system, players will be able to create and customize their own games of 'Lasers and Feelings', specifying the tone, difficulty, and general feel of the game, and being able to change it as the party desires. This service aims to streamline not only the process of character creation, but the flow of the game as well, handling the ideation of consequences for actions and reducing time wasted looking up rules or stats. Players can get into the action queue, send their actions from their own device, roll for success, and watch on the main screen as the AI GM dictates the results and consequences. This AI GM is also functional in the case of long-play, capable of running a campaign for as long as the players want or until they reach a game-over.
@@ -40,15 +44,19 @@ Given the nature of this product, some additional clarification and background o
 
 The following items are the representative tasks for the GM-PC, and they serve as a descriptive benchmark to validate the successful completion of this product. Collectively, they represent every reasonable goal a typical user might have, as well as their general interactions with this product when undertaking their chosen course of action. In this case, such actions largely involve the creation of a game of 'Lasers and Feelings' and engaging with the game's world in the form of actions. Thus, the fully-realized GM-PC will have the functionality and features required as to be capable of accomodating for each of the following tasks:
 
-### Action Queue and Emergency Meter
+### Action Queue
 
-- **MVP:** As the AI finishes with its harrowing description of the shapeshifting ooze squeezing its way through the locked door on the other side of the corridor, the party realizes they've now trapped themselves in a box with the creature. Andrew realizes that as a soldier, he has a small chance to scare it off with some rounds of his laser pistol, so he hurriedly joins the action queue. To his frustration, Ian's engineer got in queue before him so he will have to wait for his turn. Andrew takes this moment to survey the situation and realizes with horror that the emergency meter has almost reached a critical point, and one more catastrophic failure could swiftly end this campaign. (cont.)
+- **MVP:** As the AI finishes with its harrowing description of the shapeshifting ooze squeezing its way through the locked door on the other side of the corridor, the party realizes they've now trapped themselves in a box with the creature. Andrew realizes that as a soldier, he has a small chance to scare it off with some rounds of his laser pistol, so he hurriedly joins the action queue. To his frustration, Ian's engineer got in queue before him so he will have to wait for his turn. (cont.)
 
 
 > [!IMPORTANT]
-> **INSTRUCTOR COMMENT — ACTION REQUIRED**
+> **~~INSTRUCTOR COMMENT — ACTION REQUIRED~~**
 >
-> For the eternal camppaign will there be a meter?  just wondering if we should remove the meter from mvp - but queue stays.
+> ~~For the eternal camppaign will there be a meter?  just wondering if we should remove the meter from mvp - but queue stays.~~
+>
+> **CHANGES MADE - PLEASE REVIEW**
+>
+> I don't believe we should include an emergency meter in the MVP, but provide feedback.
 
 
 ### Help Action
@@ -57,13 +65,15 @@ The following items are the representative tasks for the GM-PC, and they serve a
 
 ### Adventure Summary
 
-- **MVP:** Jimmy and his friends have had trouble scheduling time to get together and play as a group, so it's been a week or two since the last time they played. While they can all agree that they had defeated the space pirates at the end of the last session, they can't agree on what they had started to do next. To solve this problem, Jimmy has the AI GM create a summary of what happened last time in their adventures. The AI informs them of their exploits, ship status, items-on-hand, and individual status; in particular, the GM explains that after the space pirate attack, their ship had sustained major damage, and they were on their way to the nearest port to get some repairs performed with some cash on-hand. This settles the debate and centers the group on a clear next course of action.
+- **MVP:** Jimmy and his friends have had trouble scheduling time to get together and play as a group, so it's been a week or two since the last time they played. While they can all agree that they had defeated the space pirates at the end of the last session, they can't agree on what they had started to do next. When the last session was shut down, the AI automatically created a summary of locations visited, player actions, and any other meaningful events. So, when the Jimmy loads the campaign, the AI GM displays said summary of what happened last time in their adventures. The AI informs them of their exploits, ship status, items-on-hand, and individual status; in particular, the GM explains that after the space pirate attack, their ship had sustained major damage, and they were on their way to the nearest port to get some repairs performed with some cash on-hand. This settles the debate and centers the group on a clear next course of action.
 
 
 > [!IMPORTANT]
-> **INSTRUCTOR COMMENT — ACTION REQUIRED**
+> **~~INSTRUCTOR COMMENT — ACTION REQUIRED~~**
 >
-> The summary should be created automatically when the game is shut down or "saved" (not sure you need an action at all).  This summary should appear automatically when they resume the game. 
+> ~~The summary should be created automatically when the game is shut down or "saved" (not sure you need an action at all).  This summary should appear automatically when they resume the game.~~
+>
+> **CHANGES MADE - PLEASE REVIEW**
 
 
 ### Game Creation
@@ -88,24 +98,24 @@ The following items are the representative tasks for the GM-PC, and they serve a
 
 ### Storing Save Data
 
-- **MVP:** Caleb has just finished another long session of his solo campaign and wants to continue this adventure at a later point in time. He has noticed the occasional message of 'Quick Saved' pop up during his various play sessions and noted that his game picks up right where he left off when he returns. However, Caleb plans on trading in his computer due to its poor performance and inability to handle required software for work. With this, Caleb saves a file-copy of his game data to later transfer his game to his new device, load up the data and continue playing that same campaign with his favorite character. 
+- Caleb has just finished another long session of his solo campaign and wants to continue this adventure at a later point in time. He has noticed the occasional message of 'Quick Saved' pop up during his various play sessions and noted that his game picks up right where he left off when he returns. However, Caleb plans on trading in his computer due to its poor performance and inability to handle required software for work. With this, Caleb saves a file-copy of his game data to later transfer his game to his new device, load up the data and continue playing that same campaign with his favorite character. 
 
 
 > [!IMPORTANT]
-> **INSTRUCTOR COMMENT — ACTION REQUIRED**
+> **~~INSTRUCTOR COMMENT — ACTION REQUIRED~~**
 >
-> definitely dont want some cron job doing a quick save in mvp --- might not even want the message -- dont pin yourselves to this.  I like the idea of file copy - but dont make it mvp either.
+> ~~definitely dont want some cron job doing a quick save in mvp --- might not even want the message -- dont pin yourselves to this.  I like the idea of file copy - but dont make it mvp either.~~
 
 
 ### Display Feedback
 
-- **MVP:** James is waiting for Sam to choose between opening the door or leaving it shut because there is a weird sound coming from the other side. Sam decides to use an action to open the door, causing a rabid beast to enter the room. James decides to display a thumbs down because Sam made the wrong decision, causing everyone to laugh.
+- James is waiting for Sam to choose between opening the door or leaving it shut because there is a weird sound coming from the other side. Sam decides to use an action to open the door, causing a rabid beast to enter the room. James decides to display a thumbs down because Sam made the wrong decision, causing everyone to laugh.
 
 
 > [!IMPORTANT]
-> **INSTRUCTOR COMMENT — ACTION REQUIRED**
+> **~~INSTRUCTOR COMMENT — ACTION REQUIRED~~**
 >
-> Also remove from mvp i think.
+> ~~Also remove from mvp i think.~~
 
 
 ### Rolling the Dice

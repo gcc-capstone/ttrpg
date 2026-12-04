@@ -1,18 +1,18 @@
-import { useState } from "react";
+import { BrowserRouter, Routes, Route } from "react-router";
+import Home from "./pages/Home";
 import CreateGame from "./pages/CreateGame";
 
 function App() {
-    const [creating, setCreating] = useState(false);
-
-    if (creating) {
-        return <CreateGame />;
-    }
 
     return (
-        <button onClick={() => setCreating(true)}>
-            Create Game
-        </button>
+        <BrowserRouter>
+            <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/create" element={<CreateGame />} />
+            </Routes>
+        </BrowserRouter>
     );
 }
 
 export default App;
+

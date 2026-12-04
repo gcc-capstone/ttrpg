@@ -1,33 +1,37 @@
 # Capstone Team Report
 
-# Section 1: Cover Page
+## Section 1: Cover Page
 ### **The GM-PC**
 ##### **Your Eternal GM**
 
-![Project Logo](Logo_BlackCable.png)
+![Project Logo](report-images/Logo-BlackCable.png)
 
 Joshua Burick, Sheldon Deal, JohnMichael Ross, Henry Tan
 
 ---
 
-# Section 2: Introduction
+## Section 2: Introduction
 
-This product is a web-hosted AI that should serve to eliminate the necessity of the 'Game Master' (GM) role for the Table-Top Role-Playing Game (TTRPG) 'Lasers and Feelings' by taking on the responsibilities of said role, thus reducing the time and stress that would be required of an individual in planning and tracking a campaign session. 
-
-
-> [!IMPORTANT]
-> **INSTRUCTOR COMMENT — ACTION REQUIRED**
->
-> Really long sentence.  Also this is not just an AI - it is an AI facilitated lasers and feelings game.
-
-
-With this, we aim to serve a number of existing or potential players with an emphasis on those who want to take a break from being the designated GM but whose players aren't willing to serve as a substitute, those who want to start a campaign but aren't confident enough in the rules or their improvisational abilities to try hosting the game, or those groups who can barely manage to schedule a session together let alone have someone plan anything substantial.
+This product is a web-hosted service that should eliminate the necessity of the 'Game Master' (GM) role for the Table-Top Role-Playing Game (TTRPG) 'Lasers and Feelings'. A small, local LLM is used to fulfill the responsibilities of a GM, thus reducing the time and stress that would be required of an individual in planning and tracking a campaign session. 
 
 
 > [!IMPORTANT]
-> **INSTRUCTOR COMMENT — ACTION REQUIRED**
+> **~~INSTRUCTOR COMMENT — ACTION REQUIRED~~**
 >
-> this one is also long ok here - can leave as is
+> ~~Really long sentence.  Also this is not just an AI - it is an AI facilitated lasers and feelings game.~~
+>
+> **CHANGES MADE - PLEASE REVIEW**
+
+
+With this, we aim to serve a number of existing or potential players with an emphasis on those who want to take a break from being the designated GM but whose players aren't willing to serve as a substitute. We additionally plan to cater towards those who want to start a campaign but aren't confident enough in the rules or their improvisational abilities to try hosting the game and groups who can barely manage to schedule a session together, let alone have someone plan anything substantial.
+
+
+> [!IMPORTANT]
+> **~~INSTRUCTOR COMMENT — ACTION REQUIRED~~**
+>
+> ~~this one is also long ok here - can leave as is~~
+>
+> **CHANGES MADE - PLEASE REVIEW**
 
 
 Utilizing this system, players will be able to create and customize their own games of 'Lasers and Feelings', specifying the tone, difficulty, and general feel of the game, and being able to change it as the party desires. This service aims to streamline not only the process of character creation, but the flow of the game as well, handling the ideation of consequences for actions and reducing time wasted looking up rules or stats. Players can get into the action queue, send their actions from their own device, roll for success, and watch on the main screen as the AI GM dictates the results and consequences. This AI GM is also functional in the case of long-play, capable of running a campaign for as long as the players want or until they reach a game-over.
@@ -36,34 +40,40 @@ Given the nature of this product, some additional clarification and background o
 
 ---
 
-# Section 3: Representative Tasks
+## Section 3: Representative Tasks
 
 The following items are the representative tasks for the GM-PC, and they serve as a descriptive benchmark to validate the successful completion of this product. Collectively, they represent every reasonable goal a typical user might have, as well as their general interactions with this product when undertaking their chosen course of action. In this case, such actions largely involve the creation of a game of 'Lasers and Feelings' and engaging with the game's world in the form of actions. Thus, the fully-realized GM-PC will have the functionality and features required as to be capable of accomodating for each of the following tasks:
 
-### Action Queue and Emergency Meter
+### Action Queue
 
-- **MVP:** As the AI finishes with its harrowing description of the shapeshifting ooze squeezing its way through the locked door on the other side of the corridor, the party realizes they've now trapped themselves in a box with the creature. Andrew realizes that as a soldier, he has a small chance to scare it off with some rounds of his laser pistol, so he hurriedly joins the action queue. To his frustration, Ian's engineer got in queue before him so he will have to wait for his turn. Andrew takes this moment to survey the situation and realizes with horror that the emergency meter has almost reached a critical point, and one more catastrophic failure could swiftly end this campaign. (cont.)
+- **MVP:** As the AI finishes with its harrowing description of the shapeshifting ooze squeezing its way through the locked door on the other side of the corridor, the party realizes they've now trapped themselves in a box with the creature. Andrew realizes that as a soldier, he has a small chance to scare it off with some rounds of his laser pistol, so he hurriedly joins the action queue. To his frustration, Ian's engineer got in queue before him so he will have to wait for his turn. (cont.)
 
 
 > [!IMPORTANT]
-> **INSTRUCTOR COMMENT — ACTION REQUIRED**
+> **~~INSTRUCTOR COMMENT — ACTION REQUIRED~~**
 >
-> For the eternal camppaign will there be a meter?  just wondering if we should remove the meter from mvp - but queue stays.
+> ~~For the eternal camppaign will there be a meter?  just wondering if we should remove the meter from mvp - but queue stays.~~
+>
+> **CHANGES MADE - PLEASE REVIEW**
+>
+> I don't believe we should include an emergency meter in the MVP, but provide feedback.
 
 
-### Help Action
+### Action and Help Action
 
 - **MVP:** (cont.) While this is happening, Ian is explaining to the group and typing up how he wants his engineer to tear open the nearby door panel and short-circuit the whole power relay for the spacecraft wing, thereby opening the door. Hearing this, Andrew jumps into the discussion, mentioning how his soldier has unused micro-charges that Ian could probably use to expedite the process and indicates on his phone that he wants to help the current action. The AI GM waits for Ian to finish his action description and Andrew to finish his help explanation before deciding that both actions are reasonable. The extra die Andrew provided Ian when rolling for the outcome makes the critical difference and the party narrowly escapes the encounter.
 
 ### Adventure Summary
 
-- **MVP:** Jimmy and his friends have had trouble scheduling time to get together and play as a group, so it's been a week or two since the last time they played. While they can all agree that they had defeated the space pirates at the end of the last session, they can't agree on what they had started to do next. To solve this problem, Jimmy has the AI GM create a summary of what happened last time in their adventures. The AI informs them of their exploits, ship status, items-on-hand, and individual status; in particular, the GM explains that after the space pirate attack, their ship had sustained major damage, and they were on their way to the nearest port to get some repairs performed with some cash on-hand. This settles the debate and centers the group on a clear next course of action.
+- **MVP:** Jimmy and his friends have had trouble scheduling time to get together and play as a group, so it's been a week or two since the last time they played. While they can all agree that they had defeated the space pirates at the end of the last session, they can't agree on what they had started to do next. When the last session was shut down, the AI automatically created a summary of locations visited, player actions, and any other meaningful events. So, when the Jimmy loads the campaign, the AI GM displays said summary of what happened last time in their adventures. The AI informs them of their exploits, ship status, items-on-hand, and individual status; in particular, the GM explains that after the space pirate attack, their ship had sustained major damage, and they were on their way to the nearest port to get some repairs performed with some cash on-hand. This settles the debate and centers the group on a clear next course of action.
 
 
 > [!IMPORTANT]
-> **INSTRUCTOR COMMENT — ACTION REQUIRED**
+> **~~INSTRUCTOR COMMENT — ACTION REQUIRED~~**
 >
-> The summary should be created automatically when the game is shut down or "saved" (not sure you need an action at all).  This summary should appear automatically when they resume the game. 
+> ~~The summary should be created automatically when the game is shut down or "saved" (not sure you need an action at all).  This summary should appear automatically when they resume the game.~~
+>
+> **CHANGES MADE - PLEASE REVIEW**
 
 
 ### Game Creation
@@ -88,24 +98,24 @@ The following items are the representative tasks for the GM-PC, and they serve a
 
 ### Storing Save Data
 
-- **MVP:** Caleb has just finished another long session of his solo campaign and wants to continue this adventure at a later point in time. He has noticed the occasional message of 'Quick Saved' pop up during his various play sessions and noted that his game picks up right where he left off when he returns. However, Caleb plans on trading in his computer due to its poor performance and inability to handle required software for work. With this, Caleb saves a file-copy of his game data to later transfer his game to his new device, load up the data and continue playing that same campaign with his favorite character. 
+- Caleb has just finished another long session of his solo campaign and wants to continue this adventure at a later point in time. He has noticed the occasional message of 'Quick Saved' pop up during his various play sessions and noted that his game picks up right where he left off when he returns. However, Caleb plans on trading in his computer due to its poor performance and inability to handle required software for work. With this, Caleb saves a file-copy of his game data to later transfer his game to his new device, load up the data and continue playing that same campaign with his favorite character. 
 
 
 > [!IMPORTANT]
-> **INSTRUCTOR COMMENT — ACTION REQUIRED**
+> **~~INSTRUCTOR COMMENT — ACTION REQUIRED~~**
 >
-> definitely dont want some cron job doing a quick save in mvp --- might not even want the message -- dont pin yourselves to this.  I like the idea of file copy - but dont make it mvp either.
+> ~~definitely dont want some cron job doing a quick save in mvp --- might not even want the message -- dont pin yourselves to this.  I like the idea of file copy - but dont make it mvp either.~~
 
 
 ### Display Feedback
 
-- **MVP:** James is waiting for Sam to choose between opening the door or leaving it shut because there is a weird sound coming from the other side. Sam decides to use an action to open the door, causing a rabid beast to enter the room. James decides to display a thumbs down because Sam made the wrong decision, causing everyone to laugh.
+- James is waiting for Sam to choose between opening the door or leaving it shut because there is a weird sound coming from the other side. Sam decides to use an action to open the door, causing a rabid beast to enter the room. James decides to display a thumbs down because Sam made the wrong decision, causing everyone to laugh.
 
 
 > [!IMPORTANT]
-> **INSTRUCTOR COMMENT — ACTION REQUIRED**
+> **~~INSTRUCTOR COMMENT — ACTION REQUIRED~~**
 >
-> Also remove from mvp i think.
+> ~~Also remove from mvp i think.~~
 
 
 ### Rolling the Dice
@@ -124,7 +134,7 @@ The following items are the representative tasks for the GM-PC, and they serve a
 
 ---
 
-# Section 4: Related Work
+## Section 4: Related Work
 
 Recognizing this product is not created in isolation, there are several other products and services which are either direct competitors within the field of artificial TTRPG GMs or serve as inspiration with regard to specific components or mechanics. Highlighting and analyzing such products allows for good faith emulation as well as clarity in where this product may differentiate itself and develop its own identity. Below is a curated selection of works for the purpose of analyzing, comparing, and contrasting:
 
@@ -136,17 +146,69 @@ Recognizing this product is not created in isolation, there are several other pr
 
 - 'The Devils and the Details' is one of the games featured in 'The Jackbox Party Pack 7'<sup>[2]</sup>, having players take on the roles of various family members to work either together or individually to complete tasks and raise a collective team score above a threshold. This game shares several superficial elements with our project in that they both have a primary screen where the team status is shown and utilize individual devices on which players can perform actions. However, the actual gameplay and actions performed are radically different, with 'The Devils and the Details' playing as a series of mini-games and our project serving as means for text input and action-order resolution. With this, one aspect of 'The Devils and the Details' we do want to emulate is the emergency meter; in that game, players can perform selfish actions which give a lot of individual points but lower the team score and raise the emergency rating. Upon the emergency rating reaching a critical point, the game switches to a salvage point where everyone is forced to fix a 'family emergency' such as the basement flooding. While this exact idea will not work for Lasers and Feelings as the players are entirely cooperative, having an emergency meter displayed on the main screen along with encroaching danger lights for the ship or general team status would help to add tension to a series of bad rolls, lead to team discussion and interplay, and depending on what parameters the players create the session with, lead to a game-over given that Lasers and Feelings does not specify an actual endpoint.
 
+> [!IMPORTANT]
+> **NOTE - PLEASE REVIEW**
+>
+> Despite the emergency meter being removed from the MVP, Dr. Hutchins has confirmed this related work does not have to change.
+
 ### Clash Royale
 
 - The 'Clash Royale/<sup>[3]</sup> emote system is similar to the reaction system we plan to have in our product. Both systems allow the player to send expressive, animated reactions during gameplay. 'Clash Royale' has a large variety of emotes the player can display; however, we do not plan to have a large selection in our implementation of the system at this point. Instead, our system will be more specific to showing if the player is for, against, or indifferent about the decisions of the other player. This makes sense for our product since it is designed for the players to be in the same room as each other, so we will not lose anything by having less emotes as the players can still express themselves in-person.
 
+> [!IMPORTANT]
+> **NOTE - PLEASE REVIEW**
+>
+> Despite reactinons being removed from the MVP, Dr. Hutchins has confirmed this related work does not have to change.
+
+
 ### Mario Kart Wii
 
-- 'Mario Kart Wii'<sup>[3]</sup> is a racing game that is very different from our product. However, one of the elements that has inspired us is the end-of-race results screen. After completing a collection of races, the game presents the final results and summarizes how the players performed. Unlike Mario Kart, our product will not rank individual players or assign points based on their performance, since Lasers & Feelings is a cooperative game. Instead, the results screen could provide a summary of the adventure, highlighting significant events, important decisions, memorable moments, and the overall outcome of the session. This would give players a way to reflect on what happened during the adventure while maintaining the cooperative nature of the game.
+- 'Mario Kart Wii'<sup>[4]</sup> is a racing game that is very different from our product. However, one of the elements that has inspired us is the end-of-race results screen. After completing a collection of races, the game presents the final results and summarizes how the players performed. Unlike Mario Kart, our product will not rank individual players or assign points based on their performance, since Lasers & Feelings is a cooperative game. Instead, the results screen could provide a summary of the adventure, highlighting significant events, important decisions, memorable moments, and the overall outcome of the session. This would give players a way to reflect on what happened during the adventure while maintaining the cooperative nature of the game.
+
+### New Related Work #1
+
+
+
+### New Related Work #2
+
+
+
+## Section 6: Improvements from UI Version 1.0 to Version 2.0
+
+### Character Creation
+
+As seen in Figure 1, the initial design for the character creation process was functional, allowing users to input data for all required fields and responding to their submission, but it lacked key contextual information and failed to follow some expected conventions. For anyone who is inexperienced with TTRPGs, terms such as 'Style' and 'Role' require explanation for how they influence gameplay, and even experienced players would be confused as to what 'Number' could possibly mean. This expectation was affirmed by our user testing in which all participants were able to successfully create a character but only due to the 'Style' and 'Role' sections having a drop-down selection and 'Number' having the '(2-5)' guideline; while the page was functional, the purpose and meaning was lost on users.
+
+*Figure 1: The version 1.0 character creation screen on a mobile screen.*
+
+![Character Creation (Before)](report-images/Character-Creation-Before.png)
+
+These issues were acted upon, resulting in the updated character creation screen seen in Figure 2. To address the issues of missing context, additional buttons were added next to each term which, when pressed, provide additional information explaining what that particular term means in the context of 'Lasers and Feelings and how that the player's choice might affect gameplay. In this same line of thought regarding clarification, the term 'Number' was changed to 'Aptitude Number' to provide some initial context for how this stat affects gameplay, with the help button elaborating further. Finally, as the intended use case for this character creation screen is on a mobile device, the text input for 'Number' was changed to a slider to align better with touchscreen conventions.
+
+*Figure 2: The version 2.0 character creation screen on a mobile screen.*
+
+![Character Creation (After)](report-images/Character-Creation-After.png)
+
+Going forward, some anticipated changes are to structure the process of character creation as a series of pages which the user traverses through by use of buttons rather than a single vertically-scrolling page. This would provide space for the button explanations to be plainly shown and allow for selection via buttons instead of drop-downs in the case of 'Style' and 'Role', changes which would better conform to mobile conventions.
+
+### Improvement 2
+
+Discuss **two significant UI improvements** made between Versions 1.0 and 2.0.
+
+For each improvement:
+
+- Explain what changed.
+- Explain what prompted the change (user testing, cognitive walkthroughs, instructor feedback, group discussion, etc.).
+- Include before-and-after screenshots illustrating the improvement.
+
+Focus on *why* the new design is better, not simply what looks different.
+
+You do not need to make additional UI changes for this assignment. Document the improvements you have already made.
+
 
 ---
 
-# Section 10: Bibiliography
+## Section 10: Bibiliography
 
 [1] Game Freak, *Pokémon FireRed*. Tokyo, Japan: Nintendo, 2004. [GameBoy Advance].
 

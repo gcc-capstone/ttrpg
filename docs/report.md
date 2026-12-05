@@ -169,9 +169,9 @@ Recognizing this product is not created in isolation, there are several other pr
 
 
 
-### New Related Work #2
+### Sunderfolk
 
-
+- 'Sunderfolk'<sup>[5]</sup> is a tactical RPG, with the main selling point of the game being that it can be played in the form of couch co-op, where players can sit down with their friends and individually use their phones or tablets to make their actions in the game being displayed on the host screen. This is very similar to our system of how players will interact with the host screen through their personal device, however there is one specific feature that we especially wish to take inspiration from. While playing the game, players "send" certain cards to the mains screen in order to play them by swiping the card on their mobile device off the screen, which then causes the card to appear to slide in from the bottom of the host screen to display the action. This creates the feeling that the card was transferred through the air and onto the main screen. In Lasers & Feelings, just as almost all TTRPGs, dice rolls are an essential part of the game. Instead of just having a message with the dice roll results pop up on the host screen, it would be more engaging for players to be able to "swipe" or "throw" their dice from their device onto the host screen, making the action more interactive. This also would allow all players to witness the dice roll, which would create tension/suspense during the roll when the result is of great importance. Players could then share in feelings of either joy or anguish, depending on the result of the roll.
 
 ## Section 6: Improvements from UI Version 1.0 to Version 2.0
 
@@ -217,3 +217,5 @@ You do not need to make additional UI changes for this assignment. Document the 
 [3] Supercell, *Clash Royale*, ver. 4.2402.6. Helsinki, Finland: Supercell, 2016. [Mobile].
 
 [4] Nintendo, *Mario Kart Wii*. Kyoto, Japan: Nintendo, 2008. [Wii].
+
+[5] Secret Door, *Sunderfolk*. Irvine, CA, U.S.A.: Dreamhaven, 2025. [PC, Xbox, Playstation, Nintendo Switch].

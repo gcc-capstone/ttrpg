@@ -108,7 +108,7 @@ Recognizing this product is not created in isolation, there are several other pr
 
 <div align = "center"><i>Figure 2: Persona 3 Reload's user interface when in a battle, highlighting turn order.</i></div>
 
-<div align = "center"><img alt = "Persona 3 Reload - Battle UI" src = "report-images/Related-Work-Persona-3-Reload.png" height = "300"/></div>
+<div align = "center"><img alt = "Persona 3 Reload - Battle UI" src = "report-images/Related-Work-Persona-3-Reload.png" height = "350"/></div>
 
 ## Section 5: Results from User Testing of UI Version 1.0
 

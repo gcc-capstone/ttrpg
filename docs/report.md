@@ -66,11 +66,13 @@ The following items are the representative tasks for the GM-PC, and they serve a
 
 - **MVP:** Johnathan is about to finish his turn but decides to clean the ceiling fans thirty feet up in the air. Because there is a risk of him falling or damaging the fan in the process, he must roll dice to see what the result is. He rolls two failures, causing the fan to fall on the new shipment of oxygen canisters, meaning that their oxygen supplies will only last for one week. 
 
+### Planned Campaign Length
 
-> [!IMPORTANT]
-> **INSTRUCTOR COMMENT — ACTION REQUIRED**
->
-> I think you should have (perhaps non-mvp features) that lean into ai some more for game and character creation.  Perhaps an option to use an AI assistant --- which from there whould ask a series of questions and give some info and suggestions and perhaps question options and at the end create the character or game.  Also - not mvp but task that shows that the game is ended approximately at the correct duration for non-eternal games --- perhaps add the meter here.
+- Izzy, Elizabeth, and Maddison have been playing '*Lasers and Feelings*' twice a week for about two months and are about to start their 16 session campaign. Their progress towards the planned endgame in previous weeks has been stagnating, so for this session, the AI drastically increases the pace of travel, reducing unnecessary non-player characters, and generally speeds up gameplay so the group can properly finish the campaign and reach a satisfying conclusion by the planned ending. While this change is noticed by the players, achieving the overarching goal provides a greater improvement to the quality of their experience compared to the detriment of being rushed to the end.
+
+### Endless Status Meter
+
+- Joel and his friends are two hours into an 'endless' game, and are on a losing streak of actions. In this mode, the campaign length is indefinite and it only ends once the crew's status meter reaches terminal. Each successful action replenishes the status by a varying amount depending on how critical the AI deems it to be, but Joel's run of failed action after failed action has depleted the meter to just above terminal. Mike decides to take one final action to save the game, but he rolls snake eyes, tipping the meter into the end and ending the campaign where the AI gives them a short summary of everything they managed to accomplish.
 
 ## Section 4: Related Work
 

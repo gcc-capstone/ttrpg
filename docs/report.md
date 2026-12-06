@@ -169,42 +169,49 @@ Recognizing this product is not created in isolation, there are several other pr
 
 
 
-### New Related Work #2
+### Sunderfolk
 
+- 'Sunderfolk'<sup>[5]</sup> is a tactical RPG, with the main selling point of the game being that it can be played in the form of couch co-op, where players can sit down with their friends and individually use their phones or tablets to make their actions in the game that's being displayed on the host screen. This is very similar to our system of how players will interact with the host screen through their personal device, however there is one specific feature that we especially wish to take inspiration from. While playing the game, players "send" certain cards to the main/host screen in order to play them by swiping the card on their mobile device off the screen as seen in Figure 1, which then causes the card to appear to slide in from the bottom of the host screen to display the action. This creates the feeling that the card was transferred through the air and onto the main screen. We like this feature, as it makes what would be an ordinary action into something that is fun and interactive for players. Our product doesn't use cards though, so instead we would implement this feature in the form of dice, as dice rolls are an essential part of Lasers & Feelings. Instead of just having a message with the dice roll results pop up on the host screen, players would be able to "swipe" or "throw" their dice from their device onto the host screen. Beyond making the action more engaging, this would also allow all of the players to witness the dice roll, which would create tension/suspense during the roll when the result is of great importance. Players could then share in feelings of either joy or anguish, depending on the result of the roll.
 
+*Figure 1: The player's mobile screen in Sunderfolk, with a swipeable card and arrows showing the direction in which to swipe.*
+
+![Sunderfolk Example Player Screen](report-images/Sunderfolk-Example-Player-Device.png)
+
+---
 
 ## Section 6: Improvements from UI Version 1.0 to Version 2.0
 
 ### Character Creation
 
-As seen in Figure 1, the initial design for the character creation process was functional, allowing users to input data for all required fields and responding to their submission, but it lacked key contextual information and failed to follow some expected conventions. For anyone who is inexperienced with TTRPGs, terms such as 'Style' and 'Role' require explanation for how they influence gameplay, and even experienced players would be confused as to what 'Number' could possibly mean. This expectation was affirmed by our user testing in which all participants were able to successfully create a character but only due to the 'Style' and 'Role' sections having a drop-down selection and 'Number' having the '(2-5)' guideline; while the page was functional, the purpose and meaning was lost on users.
+As seen in Figure 2, the initial design for the character creation process was functional, allowing users to input data for all required fields and responding to their submission, but it lacked key contextual information and failed to follow some expected conventions. For anyone who is inexperienced with TTRPGs, terms such as 'Style' and 'Role' require explanation for how they influence gameplay, and even experienced players would be confused as to what 'Number' could possibly mean. This expectation was affirmed by our user testing in which all participants were able to successfully create a character but only due to the 'Style' and 'Role' sections having a drop-down selection and 'Number' having the '(2-5)' guideline; while the page was functional, the purpose and meaning was lost on users.
 
-*Figure 1: The version 1.0 character creation screen on a mobile screen.*
+*Figure 2: The version 1.0 character creation screen on a mobile screen.*
 
 ![Character Creation (Before)](report-images/Character-Creation-Before.png)
 
-These issues were acted upon, resulting in the updated character creation screen seen in Figure 2. To address the issues of missing context, additional buttons were added next to each term which, when pressed, provide additional information explaining what that particular term means in the context of 'Lasers and Feelings and how that the player's choice might affect gameplay. In this same line of thought regarding clarification, the term 'Number' was changed to 'Aptitude Number' to provide some initial context for how this stat affects gameplay, with the help button elaborating further. Finally, as the intended use case for this character creation screen is on a mobile device, the text input for 'Number' was changed to a slider to align better with touchscreen conventions.
+These issues were acted upon, resulting in the updated character creation screen seen in Figure 3. To address the issues of missing context, additional buttons were added next to each term which, when pressed, provide additional information explaining what that particular term means in the context of 'Lasers and Feelings and how that the player's choice might affect gameplay. In this same line of thought regarding clarification, the term 'Number' was changed to 'Aptitude Number' to provide some initial context for how this stat affects gameplay, with the help button elaborating further. Finally, as the intended use case for this character creation screen is on a mobile device, the text input for 'Number' was changed to a slider to align better with touchscreen conventions.
 
-*Figure 2: The version 2.0 character creation screen on a mobile screen.*
+*Figure 3: The version 2.0 character creation screen on a mobile screen.*
 
 ![Character Creation (After)](report-images/Character-Creation-After.png)
 
 Going forward, some anticipated changes are to structure the process of character creation as a series of pages which the user traverses through by use of buttons rather than a single vertically-scrolling page. This would provide space for the button explanations to be plainly shown and allow for selection via buttons instead of drop-downs in the case of 'Style' and 'Role', changes which would better conform to mobile conventions.
 
-### Improvement 2
+### Player Action Interface
 
-Discuss **two significant UI improvements** made between Versions 1.0 and 2.0.
+Our initial design for the interface that players use on their personal devices to make actions for their characters, while functional, was quite lacking in both clarity and conformity to existing conventions. More precisely, there was a lack of clarity in the sense that users could not clearly see the order in which they needed to carry out certain actions in the UI. As seen in Figure 4, the button for entering the queue, a step which needed to be carried out before being able to type in an action and send it to the AI Game Master, did not stand out enough to make it clear how important the button was. Also, we did not fully follow the existing convention of grey-ing out buttons and fields that are unable to be interacted with, leaving the action description text field with a normal border color along with the "send" button right next to it. While overlooked at first, these issues were made clear to us through user testing of our initial design, where most participants were observed displaying confusion as to why they couldn't make their character action, not realizing that they needed to enter the queue first. 
 
-For each improvement:
+*Figure 4: The version 1.0 player action interface on a mobile screen.*
 
-- Explain what changed.
-- Explain what prompted the change (user testing, cognitive walkthroughs, instructor feedback, group discussion, etc.).
-- Include before-and-after screenshots illustrating the improvement.
+![Player Action Interface](report-images/Personal-Interface-Before.png)
 
-Focus on *why* the new design is better, not simply what looks different.
+In response to these issues we made multiple changes to the UI, as can be seen in Figure 5, with the purpose of making it clearer to users that they have to enter the queue before taking an action. In response to the lack of following conventions, we greyed out both the text field and the "send" button that is right next to it, making it clear to users that they couldn't interact with them yet. To make it even clearer, we also changed the default text shown in the field before it is tapped on to "Enter the queue to act..." so that players could understand *why* they couldn't take an action yet, not just realize that they weren't able to and still get confused. On top of this we made the button for entering the queue more noticable by both increasing the size of it and making it a brighter, more vibrant color in order to match with its importance.
 
-You do not need to make additional UI changes for this assignment. Document the improvements you have already made.
+*Figure 5: The version 2.0 player action interface on a mobile screen.*
 
+![Player Action Interface](report-images/Personal-Interface-After.png)
+
+There were also buttons added for players to specify whether they want an action to be "feelings" based or "lasers" based, which changes the way that the die roll result is interpreted based on the character's aptitude number. This change was made at the request of our client, Dr. Dickinson. He felt that the buttons would be important to have, especially for some actions that were more ambiguous as to whether they relate to more technology/logic related skills or charisma/empathy based skills. The buttons allow players to make it clear which affinity they think their action leans towards, which removes the issue that attribute-ambiguous actions could cause while still allowing the AI to determine whether the action actually could realistically relate to the selected affinity.
 
 ---
 
@@ -217,3 +224,5 @@ You do not need to make additional UI changes for this assignment. Document the 
 [3] Supercell, *Clash Royale*, ver. 4.2402.6. Helsinki, Finland: Supercell, 2016. [Mobile].
 
 [4] Nintendo, *Mario Kart Wii*. Kyoto, Japan: Nintendo, 2008. [Wii].
+
+[5] Secret Door, *Sunderfolk*. Irvine, CA, U.S.A.: Dreamhaven, 2025. [PC, Xbox, Playstation, Nintendo Switch].

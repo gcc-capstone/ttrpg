@@ -9,6 +9,12 @@ function Home() {
             <button onClick={() => navigate("/create")}>
                 Create Game
             </button>
+            <button onClick={() => navigate("/join")}>
+                Join Game
+            </button>
+            <button onClick={() => navigate("/loadgame")}>
+                Load Game
+            </button>
         </div>
     );
 }

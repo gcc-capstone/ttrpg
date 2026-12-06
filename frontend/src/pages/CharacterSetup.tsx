@@ -1,4 +1,4 @@
-import { Navigate, useNavigate } from "react-router";
+import { useNavigate } from "react-router";
 
 function CharacterSetup(){
     const navigate = useNavigate();
@@ -9,7 +9,7 @@ function CharacterSetup(){
                 Join Campaign
             </button>
         </div>
-    )
+    );
 }
 
 export default CharacterSetup;

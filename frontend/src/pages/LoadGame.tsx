@@ -1,4 +1,4 @@
-import { Navigate, useNavigate } from "react-router";
+import { useNavigate } from "react-router";
 
 function LoadGame(){
     const navigate = useNavigate();
@@ -10,7 +10,7 @@ function LoadGame(){
                 Countinue from last saved
             </button>
         </div>
-    )
+    );
 }
 
 export default LoadGame;

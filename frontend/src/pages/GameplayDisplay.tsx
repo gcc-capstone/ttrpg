@@ -1,4 +1,4 @@
-import { Navigate, useNavigate } from "react-router";
+import { useNavigate } from "react-router";
 
 function GameplayDisplay(){
     const navigate = useNavigate();
@@ -9,7 +9,7 @@ function GameplayDisplay(){
                 Save and Sign Out
             </button>
         </div>
-    )
+    );
 }
 
 export default GameplayDisplay;

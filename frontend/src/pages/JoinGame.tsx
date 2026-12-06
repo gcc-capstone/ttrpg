@@ -1,4 +1,4 @@
-import { Navigate, useNavigate } from "react-router";
+import { useNavigate } from "react-router";
 
 function JoinGame(){
     const navigate = useNavigate();
@@ -12,7 +12,7 @@ function JoinGame(){
                 Create New Player
             </button>
         </div>
-    )
+    );
 }
 
 export default JoinGame;

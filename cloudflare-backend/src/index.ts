@@ -199,7 +199,7 @@ export default {
         const url = new URL(request.url);
 
         // Basic health check
-        if (url.pathname === "/" && request.method === "GET") {
+        if (url.pathname === "/health" && request.method === "GET") {
             return Response.json({
                 status: "Cloudflare TTRPG backend is running",
             });

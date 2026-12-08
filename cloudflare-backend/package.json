@@ -3,7 +3,9 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
+    "predeploy": "cd ../ui-prototype && npx vite build",
     "deploy": "wrangler deploy",
+    "predev": "mkdir -p ../ui-prototype/dist",
     "dev": "wrangler dev",
     "start": "wrangler dev",
     "cf-typegen": "wrangler types"

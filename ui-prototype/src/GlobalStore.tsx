@@ -1,4 +1,6 @@
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, { createContext, useContext, useState, useEffect, useRef } from "react";
+import { connectToRoom, createRoom } from "./room";
+import type { RoomConnection, RoomSession, RoomState } from "./room";
 
 export type Character = {
   name: string;
@@ -10,7 +12,7 @@ export type Character = {
 };
 
 export type Message = {
-  from: string; // gm, client1, client2
+  from: string; // gm, client1, client2, ...
   text: string;
 };
 
@@ -40,22 +42,47 @@ export type Scenario = {
   gameLength: string;
 };
 
+// Everything the devices in a session share. The host's copy is the real one:
+// players send actions to the host, and the host sends the result to everyone.
+type SharedState = {
+  characters: Character[];
+  messages: Message[];
+  queue: QueueMember[];
+  scenario: Scenario;
+  hullIntegrity: number;
+};
+
+type Action =
+  | { type: "add-character"; character: Character }
+  | { type: "add-message"; message: Message }
+  | { type: "set-scenario"; scenario: Scenario }
+  | { type: "hull-integrity"; delta: number }
+  | { type: "queue-enter"; clientId: number; characterName: string }
+  | { type: "queue-leave"; clientId: number }
+  | { type: "queue-help"; clientId: number; targetClientId: number }
+  | { type: "queue-undo-help"; clientId: number }
+  | { type: "queue-end-turn"; clientId: number };
+
+type Session = {
+  room: RoomSession;
+  host: HostSession;
+  clientId?: number; // players only
+};
+
 type Store = {
   characters: Character[];
   messages: Message[];
   hosts: HostSession[];
   selectedHost: string | null;
-  hostClients: Record<string, { client1: boolean; client2: boolean }>;
+  clientId?: number; // this device's player number, undefined on the host
   queue: QueueMember[];
 
   scenario: Scenario;
   setScenario: (s: Scenario) => void;
 
-  createHost: (name: string) => HostSession;
-  joinHost: (hostId: string) => void;
-  joinHostByCode: (code: string) => HostSession | null;
-
-  markClientJoined: (hostId: string, clientId: number) => void;
+  // Both reject with a message that can be shown to the user
+  createHost: (name: string) => Promise<HostSession>;
+  joinHostByCode: (code: string) => Promise<HostSession>;
 
   enterQueue: (member: QueueMember) => void;
   leaveQueue: (clientId: number) => void;
@@ -71,147 +98,15 @@ type Store = {
 };
 
 const GlobalContext = createContext<Store | null>(null);
-const channel = new BroadcastChannel("ai-gm-channel");
 
-export function generateJoinCode() {
-  return Math.random().toString(36).substring(2, 8).toUpperCase();
-}
+// How long a player may be disconnected before losing their place in the queue
+const QUEUE_GRACE_MS = 15_000;
 
-export function GlobalStoreProvider({ children }: { children: React.ReactNode }) {
-  const [hosts, setHosts] = useState<HostSession[]>(() => {
-    const saved = localStorage.getItem("hosts");
-    return saved ? JSON.parse(saved) : [];
-  });
-
-  const [selectedHost, setSelectedHost] = useState<string | null>(null);
-  const [characters, setCharacters] = useState<Character[]>([]);
-  const [messages, setMessages] = useState<Message[]>([]);
-
-  const [hullByHost, setHullByHost] = useState<Record<string, number>>(() => {
-    try { return JSON.parse(localStorage.getItem("hullByHost") || "{}"); }
-    catch { return {}; }
-  });
-
-  const hullIntegrity = selectedHost ? (hullByHost[selectedHost] ?? 6) : 6;
-
-  const [hostClients, setHostClients] = useState<
-    Record<string, { client1: boolean; client2: boolean }>
-  >(() => {
-    const saved = localStorage.getItem("hostClients");
-    return saved ? JSON.parse(saved) : {};
-  });
-
-  const [queue, setQueue] = useState<QueueMember[]>([]);
-
-  useEffect(() => {
-    localStorage.setItem("hosts", JSON.stringify(hosts));
-  }, [hosts]);
-
-  useEffect(() => {
-    localStorage.setItem("hostClients", JSON.stringify(hostClients));
-  }, [hostClients]);
-
-  useEffect(() => {
-    channel.onmessage = (event) => {
-      const data = event.data;
-
-      if (data.type === "host-created") {
-        setHosts((prev) => [...prev, data.host]);
-      }
-
-      if (data.type === "client-joined") {
-        setHostClients((prev) => ({
-          ...prev,
-          [data.hostId]: {
-            client1: prev[data.hostId]?.client1 || data.clientId === 1,
-            client2: prev[data.hostId]?.client2 || data.clientId === 2,
-          },
-        }));
-      }
-
-      if (data.type === "addCharacter") {
-        setCharacters((prev) => [...prev, data.payload]);
-      }
-
-      if (data.type === "addMessage") {
-        setMessages((prev) => [...prev, data.payload]);
-      }
-
-      if (data.type === "hull-integrity" && data.hostId) {
-        setHullByHost((prev) => ({
-          ...prev,
-          [data.hostId]: Math.max(0, (prev[data.hostId] ?? 6) + data.delta),
-        }));
-      }
-
-      if (data.type === "queue-enter") {
-        setQueue((prev) => {
-          if (prev.some((member) => member.clientId === data.member.clientId)) {
-            return prev;
-          }
-          return [...prev, data.member];
-        });
-      }
-
-      if (data.type === "queue-leave") {
-        setQueue((prev) =>
-          prev
-            .filter((member) => member.clientId !== data.clientId)
-            .map((member) => {
-              if (member.helperClientId === data.clientId) {
-                return {
-                  ...member,
-                  helperClientId: undefined,
-                  helperCharacterName: undefined,
-                };
-              }
-              return member;
-            })
-        );
-      }
-
-      if (data.type === "queue-help") {
-        setQueue((prev) =>
-          prev.map((member) => {
-            if (member.clientId === data.targetClientId) {
-              return {
-                ...member,
-                helperClientId: data.helperClientId,
-                helperCharacterName: data.helperCharacterName,
-              };
-            }
-            return member;
-          })
-        );
-      }
-
-      if (data.type === "queue-undo-help") {
-        setQueue((prev) =>
-          prev.map((member) => {
-            if (member.helperClientId === data.helperClientId) {
-              return {
-                ...member,
-                helperClientId: undefined,
-                helperCharacterName: undefined,
-              };
-            }
-            return member;
-          })
-        );
-      }
-
-      if (data.type === "queue-end-turn") {
-        setQueue((prev) => {
-          if (prev.length === 0 || prev[0].clientId !== data.clientId) {
-            return prev;
-          }
-          return prev.slice(1);
-        });
-      }
-    };
-  }, []);
-
-  const [scenario, setScenario] = useState<Scenario>({
+const INITIAL_STATE: SharedState = {
+  characters: [],
+  messages: [],
+  queue: [],
+  scenario: {
     threat: "",
     goal: "",
     objectItem: "",
@@ -221,216 +116,291 @@ export function GlobalStoreProvider({ children }: { children: React.ReactNode })
     maturity: "Teen",
     difficulty: "Normal",
     gameLength: "Short Campaign",
-  });
+  },
+  hullIntegrity: 6,
+};
 
+function withoutHelper(queue: QueueMember[], helperClientId: number): QueueMember[] {
+  return queue.map((member) =>
+    member.helperClientId === helperClientId
+      ? { ...member, helperClientId: undefined, helperCharacterName: undefined }
+      : member
+  );
+}
 
-  // CREATE HOST (with join code)
-  const createHost = (name: string): HostSession => {
-    const code = generateJoinCode();
+function applyAction(state: SharedState, action: Action): SharedState {
+  const { queue } = state;
 
-    const newHost: HostSession = {
-      // crypto.randomUUID only exists on localhost/https, not on a LAN address
-      id: `${Date.now()}-${Math.random().toString(36).substring(2, 10)}`,
-      name,
-      code,
-      createdAt: Date.now(),
-    };
+  switch (action.type) {
+    case "add-character": {
+      // A player who makes a new character replaces their old one
+      const others = state.characters.filter(
+        (c) => c.clientId === undefined || c.clientId !== action.character.clientId
+      );
+      return { ...state, characters: [...others, action.character] };
+    }
 
-    setHosts((prev) => [...prev, newHost]);
-    setHullByHost((prev) => ({ ...prev, [newHost.id]: 6 }));
+    case "add-message":
+      return { ...state, messages: [...state.messages, action.message] };
 
-    setSelectedHost(newHost.id);
+    case "set-scenario":
+      return { ...state, scenario: action.scenario };
 
-    channel.postMessage({ type: "host-created", host: newHost });
+    case "hull-integrity":
+      return { ...state, hullIntegrity: Math.max(0, state.hullIntegrity + action.delta) };
 
-    return newHost;
-  };
+    case "queue-enter": {
+      if (queue.some((member) => member.clientId === action.clientId)) return state;
+      const { clientId, characterName } = action;
+      return { ...state, queue: [...queue, { clientId, characterName }] };
+    }
 
-  const joinHost = (hostId: string) => {
-    setSelectedHost(hostId);
-  };
+    case "queue-leave":
+      return {
+        ...state,
+        queue: withoutHelper(queue, action.clientId).filter(
+          (member) => member.clientId !== action.clientId
+        ),
+      };
 
-  const joinHostByCode = (code: string): HostSession | null => {
-    const host = hosts.find((h) => h.code === code.toUpperCase());
-    if (!host) return null;
+    case "queue-help": {
+      const helper = state.characters.find((c) => c.clientId === action.clientId);
+      const target = queue.find((member) => member.clientId === action.targetClientId);
+      // Two players can offer to help at the same moment; the first one wins
+      if (!helper || !target || target.helperClientId !== undefined) return state;
+      return {
+        ...state,
+        queue: queue.map((member) =>
+          member === target
+            ? { ...member, helperClientId: action.clientId, helperCharacterName: helper.name }
+            : member
+        ),
+      };
+    }
 
-    joinHost(host.id);
-    return host;
-  };
+    case "queue-undo-help":
+      return { ...state, queue: withoutHelper(queue, action.clientId) };
 
-  const markClientJoined = (hostId: string, clientId: number) => {
-    setHostClients((prev) => ({
-      ...prev,
-      [hostId]: {
-        client1: prev[hostId]?.client1 || clientId === 1,
-        client2: prev[hostId]?.client2 || clientId === 2,
-      },
-    }));
+    case "queue-end-turn":
+      return queue[0]?.clientId === action.clientId
+        ? { ...state, queue: queue.slice(1) }
+        : state;
 
-    channel.postMessage({
-      type: "client-joined",
-      hostId,
-      clientId,
+    default:
+      return state;
+  }
+}
+
+// Players may only act as themselves, whatever the message says
+function applyPlayerAction(state: SharedState, action: Action, senderId: number): SharedState {
+  if (action.type === "set-scenario") return state;
+  if (action.type === "add-character") {
+    return applyAction(state, {
+      ...action,
+      character: { ...action.character, clientId: senderId },
     });
-  };
+  }
+  return applyAction(state, "clientId" in action ? { ...action, clientId: senderId } : action);
+}
 
-  const enterQueue = (member: QueueMember) => {
-    setQueue((prev) => {
-      if (prev.some((item) => item.clientId === member.clientId)) {
-        return prev;
-      }
-      return [...prev, member];
-    });
+// sessionStorage survives a page refresh but is separate for each tab, so
+// several tabs on one computer can still act as different players.
+function load<T>(key: string, fallback: T): T {
+  try {
+    return JSON.parse(sessionStorage.getItem(key) ?? "null") ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
 
-    channel.postMessage({
-      type: "queue-enter",
-      member,
-    });
-  };
+function getPlayerId(): string {
+  let id = sessionStorage.getItem("playerId");
+  if (!id) {
+    // crypto.randomUUID only exists on localhost/https, not on a LAN address
+    id = Array.from(crypto.getRandomValues(new Uint8Array(16)), (byte) =>
+      byte.toString(16).padStart(2, "0")
+    ).join("");
+    sessionStorage.setItem("playerId", id);
+  }
+  return id;
+}
 
-  const leaveQueue = (clientId: number) => {
-    setQueue((prev) =>
-      prev
-        .filter((member) => member.clientId !== clientId)
-        .map((member) => {
-          if (member.helperClientId === clientId) {
-            return {
-              ...member,
-              helperClientId: undefined,
-              helperCharacterName: undefined,
-            };
+export function GlobalStoreProvider({ children }: { children: React.ReactNode }) {
+  const [session, setSession] = useState<Session | null>(() => load("session", null));
+  const [shared, setShared] = useState<SharedState>(() => load("shared", INITIAL_STATE));
+  const [roomState, setRoomState] = useState<RoomState | null>(null); // null while offline
+  const [notice, setNotice] = useState("");
+  const connection = useRef<RoomConnection | null>(null);
+
+  const isHost = session?.room.role === "host";
+
+  // Resolves once the relay has accepted this device. With keepTrying, a relay
+  // that cannot be reached is retried instead of rejecting.
+  const connect = (room: RoomSession, keepTrying = false): Promise<RoomState> =>
+    new Promise((resolve, reject) => {
+      let joined = keepTrying;
+
+      connection.current?.close();
+      const current = connectToRoom(room, {
+        onRoomState: (state) => {
+          joined = true;
+          setRoomState(state);
+          resolve(state);
+        },
+        onMessage: ({ type, payload, senderId }) => {
+          if (room.role === "host" && type === "ACTION" && typeof senderId === "number") {
+            setShared((prev) => applyPlayerAction(prev, payload as Action, senderId));
           }
-          return member;
-        })
-    );
-
-    channel.postMessage({
-      type: "queue-leave",
-      clientId,
-    });
-  };
-
-  const helpUser = (helperClientId: number, targetClientId: number) => {
-    const helper = characters.find(
-      (character) => character.clientId === helperClientId
-    );
-    if (!helper) return;
-
-    setQueue((prev) =>
-      prev.map((member) => {
-        if (member.clientId === targetClientId) {
-          return {
-            ...member,
-            helperClientId,
-            helperCharacterName: helper.name,
-          };
-        }
-        return member;
-      })
-    );
-
-    channel.postMessage({
-      type: "queue-help",
-      helperClientId,
-      helperCharacterName: helper.name,
-      targetClientId,
-    });
-  };
-
-  const undoHelp = (helperClientId: number) => {
-    setQueue((prev) =>
-      prev.map((member) => {
-        if (member.helperClientId === helperClientId) {
-          return {
-            ...member,
-            helperClientId: undefined,
-            helperCharacterName: undefined,
-          };
-        }
-        return member;
-      })
-    );
-
-    channel.postMessage({
-      type: "queue-undo-help",
-      helperClientId,
-    });
-  };
-
-  const endTurn = (clientId: number) => {
-    setQueue((prev) => {
-      if (prev.length === 0 || prev[0].clientId !== clientId) {
-        return prev;
-      }
-      return prev.slice(1);
+          if (room.role === "player" && type === "STATE") {
+            setShared(payload as SharedState);
+          }
+        },
+        onDisconnect: () => {
+          setRoomState(null);
+          if (!joined) {
+            current.close();
+            reject(new Error("Could not reach the server. Please try again."));
+          }
+        },
+        onRefused: (reason) => {
+          setRoomState(null);
+          if (joined) {
+            setSession(null);
+            setNotice(reason);
+          }
+          reject(new Error(reason));
+        },
+      });
+      connection.current = current;
     });
 
-    channel.postMessage({
-      type: "queue-end-turn",
-      clientId,
-    });
-  };
-
-  const addCharacter = (c: Character) => {
-    setCharacters((prev) => [...prev, c]);
-    channel.postMessage({ type: "addCharacter", payload: c });
-  };
-
-  const addMessage = (m: Message) => {
-    setMessages((prev) => [...prev, m]);
-    channel.postMessage({ type: "addMessage", payload: m });
-  };
-
-  const updateHullIntegrity = (delta: number) => {
-    if (!selectedHost) return;
-
-    setHullByHost((prev) => ({
-      ...prev,
-      [selectedHost]: Math.max(0, (prev[selectedHost] ?? 6) + delta),
-    }));
-
-    channel.postMessage({ type: "hull-integrity", hostId: selectedHost, delta });
-  };
+  // Rejoin after a page refresh
+  useEffect(() => {
+    const saved = load<Session | null>("session", null);
+    if (saved) connect(saved.room, true).catch(() => {}); // onRefused shows the reason
+    return () => connection.current?.close();
+  }, []);
 
   useEffect(() => {
-    localStorage.setItem("hullByHost", JSON.stringify(hullByHost));
-  }, [hullByHost]);
+    sessionStorage.setItem("session", JSON.stringify(session));
+    sessionStorage.setItem("shared", JSON.stringify(shared));
+  }, [session, shared]);
+
+  // The host sends the latest state whenever it changes or someone connects
+  useEffect(() => {
+    if (isHost && roomState) connection.current?.send("STATE", shared);
+  }, [isHost, roomState, shared]);
+
+  // The host drops players who stay disconnected, so they cannot block the queue
+  const missing =
+    isHost && roomState
+      ? shared.queue
+          .flatMap((member) => [member.clientId, member.helperClientId])
+          .filter((id) => id !== undefined && !roomState.players.includes(id))
+          .join(",")
+      : "";
+
+  useEffect(() => {
+    if (!missing) return;
+    const timer = setTimeout(() => {
+      setShared((prev) =>
+        missing
+          .split(",")
+          .reduce((state, id) => applyAction(state, { type: "queue-leave", clientId: Number(id) }), prev)
+      );
+    }, QUEUE_GRACE_MS);
+    return () => clearTimeout(timer);
+  }, [missing]);
+
+  const dispatch = (action: Action) => {
+    if (isHost) setShared((prev) => applyAction(prev, action));
+    else connection.current?.send("ACTION", action);
+  };
+
+  const startSession = (newSession: Session) => {
+    setNotice("");
+    setShared(INITIAL_STATE);
+    setSession(newSession);
+    return newSession.host;
+  };
+
+  const createHost = async (name: string): Promise<HostSession> => {
+    const room = await createRoom().catch(() => {
+      throw new Error("Could not reach the server. Please try again.");
+    });
+    // Leave the old session first so its state is not sent to the new room
+    setSession(null);
+    await connect(room);
+    return startSession({
+      room,
+      host: { id: room.code, name, code: room.code, createdAt: Date.now() },
+    });
+  };
+
+  const joinHostByCode = async (joinCode: string): Promise<HostSession> => {
+    const code = joinCode.trim().toUpperCase();
+    if (!/^[A-Z0-9]{6}$/.test(code)) throw new Error("Invalid join code");
+
+    const room: RoomSession = { code, role: "player", secret: getPlayerId() };
+    setSession(null);
+    const { yourId } = await connect(room);
+    return startSession({
+      room,
+      host: { id: code, name: "", code, createdAt: Date.now() },
+      clientId: Number(yourId),
+    });
+  };
+
+  let status = notice;
+  if (session && !roomState) status = "Connecting…";
+  else if (session && !isHost && !roomState?.hostConnected) status = "Waiting for the host to reconnect…";
 
   return (
     <GlobalContext.Provider
       value={{
-        characters,
-        messages,
-        hosts,
-        selectedHost,
-        hostClients,
-        queue,
-
-        scenario,
-        setScenario,
+        ...shared,
+        hosts: session ? [session.host] : [],
+        selectedHost: session?.host.id ?? null,
+        clientId: session?.clientId,
 
         createHost,
-        joinHost,
         joinHostByCode,
-        markClientJoined,
 
-        enterQueue,
-        leaveQueue,
-        helpUser,
-        undoHelp,
-        endTurn,
+        setScenario: (scenario) => dispatch({ type: "set-scenario", scenario }),
 
-        addCharacter,
-        addMessage,
+        enterQueue: ({ clientId, characterName }) =>
+          dispatch({ type: "queue-enter", clientId, characterName }),
+        leaveQueue: (clientId) => dispatch({ type: "queue-leave", clientId }),
+        helpUser: (clientId, targetClientId) =>
+          dispatch({ type: "queue-help", clientId, targetClientId }),
+        undoHelp: (clientId) => dispatch({ type: "queue-undo-help", clientId }),
+        endTurn: (clientId) => dispatch({ type: "queue-end-turn", clientId }),
 
-        hullIntegrity,
-        updateHullIntegrity,
+        addCharacter: (character) => dispatch({ type: "add-character", character }),
+        addMessage: (message) => dispatch({ type: "add-message", message }),
+
+        updateHullIntegrity: (delta) => dispatch({ type: "hull-integrity", delta }),
       }}
     >
+      {status && <div style={statusStyle} role="status">{status}</div>}
       {children}
     </GlobalContext.Provider>
   );
 }
+
+const statusStyle: React.CSSProperties = {
+  position: "fixed",
+  top: 0,
+  left: 0,
+  right: 0,
+  zIndex: 3000,
+  padding: "8px",
+  backgroundColor: "#B4473A",
+  color: "#FFF",
+  fontFamily: "Arial, sans-serif",
+  textAlign: "center",
+  pointerEvents: "none",
+};
 
 export function useGlobalStore() {
   const ctx = useContext(GlobalContext);

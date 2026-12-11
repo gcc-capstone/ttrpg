@@ -1,5 +1,5 @@
 // WebSocket connection to a campaign room on the Cloudflare relay.
-// The message format is described in cloudflare-backend/src/index.ts.
+// The message format is described in backend/src/index.ts.
 
 export type RoomSession = {
   code: string;

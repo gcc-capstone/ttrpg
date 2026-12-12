@@ -6,6 +6,13 @@
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "cloudflare-backend",
 	"main": "src/index.ts",
+	"account_id": "37a455f0c481f038ac2052fd1e6b37e0",
+	// Serve the app and relay at the custom domain (the zone must be on this account)
+	"routes": [
+		{ "pattern": "thegmpc.dev", "custom_domain": true }
+	],
+	// Keep the *.workers.dev address working too, handy for testing
+	"workers_dev": true,
 	"compatibility_date": "2026-12-07",
 	"migrations": [
 		{

@@ -19,7 +19,10 @@ export default function HostScreen() {
     setScenario,
   } = useGlobalStore();
 
-  const [mode, setMode] = useState<"create" | "edit" | "play">("create");
+  // After a page refresh, go back to the game instead of the create screen
+  const [mode, setMode] = useState<"create" | "edit" | "play">(() =>
+    sessionStorage.getItem("startedCampaign") === selectedHost ? "play" : "create"
+  );
   const [tone, setTone] = useState<string>("");
   const chatLogRef = useRef<HTMLDivElement>(null);
   const stickToBottom = useRef(true);
@@ -108,7 +111,13 @@ export default function HostScreen() {
           {settingDropdowns}
         </div>
 
-        <button style={styles.createButton} onClick={() => setMode("play")}>
+        <button
+          style={styles.createButton}
+          onClick={() => {
+            sessionStorage.setItem("startedCampaign", selectedHost ?? "");
+            setMode("play");
+          }}
+        >
           Start Campaign
         </button>
       </div>

@@ -29,19 +29,10 @@ export default function App() {
           />
 
           <Route
-            path="/client1"
+            path="/client"
             element={
               <RequireLobby>
-                <ClientScreen clientId={1} />
-              </RequireLobby>
-            }
-          />
-
-          <Route
-            path="/client2"
-            element={
-              <RequireLobby>
-                <ClientScreen clientId={2} />
+                <ClientScreen />
               </RequireLobby>
             }
           />

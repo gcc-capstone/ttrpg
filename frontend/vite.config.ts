@@ -14,6 +14,6 @@ export default defineConfig({
     VitePWA({ registerType: "autoUpdate", workbox: { maximumFileSizeToCacheInBytes: 30 * 1024 * 1024, globPatterns: ["**/*.{js, css, html, ico, png, svg, wasm}"]}})
   ],
 
-  server: { headers: { "Cross-Origin-Opener-Policy": "same-origin", "Cross-Origin-Embedder-Policy": "require-corp" } },
-  preview: { headers: { "Cross-Origin-Opener-Policy": "same-origin", "Cross-Origin-Embedder-Policy": "require-corp" } }
+  server: { headers: { "Cross-Origin-Opener-Policy": "same-origin", "Cross-Origin-Embedder-Policy": "credentialless" } },
+  preview: { headers: { "Cross-Origin-Opener-Policy": "same-origin", "Cross-Origin-Embedder-Policy": "credentialless" } }
 })

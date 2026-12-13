@@ -18,7 +18,7 @@ export function useAIGM() {
 
             switch(eventData.type) {
                 case("progress"):
-                    setProgress(eventData.data);
+                    setProgress(eventData.progress);
                     break;
                 
                 case("ready"):
@@ -27,16 +27,16 @@ export function useAIGM() {
                     break;
 
                 case("token"):
-                    setText(eventData.data);
+                    setText(eventData.text);
                     break;
 
                 case("done"):
-                    setText(eventData.data);
+                    setText(eventData.text);
                     setStatus("ready");
                     break;
 
                 case ("error"):
-                    setError(eventData.data);
+                    setError(eventData.error);
                     setStatus("error");
                     break;
             }
@@ -58,7 +58,7 @@ export function useAIGM() {
         workerPointer.current.postMessage({ type: "load" });
     }, [status]);
 
-    const generateAIContent = useCallback((prompt?: string) => {
+    const generateAIContent = useCallback((prompt: string | null) => {
         if (!workerPointer.current || status !== "ready") { return; }
 
         setText("");

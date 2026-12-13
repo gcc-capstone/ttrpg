@@ -1,0 +1,61 @@
+import { env, pipeline, TextStreamer } from "@huggingface/transformers";
+
+env.useBrowserCache = true;
+
+const MODEL: string = "HuggingFaceTB/SmolLM2-360M-Instruct";
+let generator: any = null;
+
+async function loadAI() {
+    try {
+        generator = await pipeline("text-generation", MODEL, {
+            dtype: "q4",
+            device: ("gpu" in navigator) ? "webgpu" : "wasm",
+            progress_callback: (info: any) => {
+                if (info.status === "progress" && info.progress) { 
+                    self.postMessage({ type: "progress", progress: Math.round(info.progress), file: info.file });
+                }
+            }
+        });
+
+        env.allowRemoteModels = false;
+        self.postMessage({ type: "ready" });
+    }
+
+    catch (e: any) {
+        self.postMessage({ type: "error", error: e.message || "Error: Failed to Load the AI Model"});
+    }
+}
+
+async function generateAIContent(prompt: any) {
+    if (!generator) { self.postMessage({ type: "error", error: "Error: AI Model Not Loaded"}); return; }
+
+    try {
+        const messages = [
+            { role: "system", content: "You are an imaginative, vivid game master for a table-top role playing game. Keep responses concise (2-3 sentences) and end with an intriguing hook to get players thinking." },
+            { role: "user", content: prompt || "Begin a fantastical space opera" }
+        ]
+
+        let streamedText = "";
+        const streamer = new TextStreamer(generator.tokenizer, {
+            skip_prompt: true,
+            skip_special_tokens: true,
+            callback_function: (token: string) => { streamedText += token; self.postMessage({ type: "token", text: streamedText }); }
+        })
+
+        await generator(messages, { max_new_tokens: 180, temperature: 0.8, do_sample: true, repetition_penalty: 1.2, streamer });
+        self.postMessage({ type: "done", text: streamedText });
+    }
+
+    catch (e: any) {
+        self.postMessage({ type: "error", error: e.message || "Error: Failed to Generate Content"});
+    }
+}
+
+async function AIHandling(event: MessageEvent) {
+    const { type, prompt } = event.data;
+
+    if (type === "load") { loadAI(); }
+    if (type === "generate") { generateAIContent(prompt); }
+}
+
+self.addEventListener("message", AIHandling)

@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router";
-import React, { useState } from "react";
+import /*React,*/ { useState } from "react";
 import { CLASS_AREA, Hexagon } from "../components/CharacterSetupComponents.tsx"
 
 function CharacterSetup(){

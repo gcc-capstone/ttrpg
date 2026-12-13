@@ -23,7 +23,7 @@ interface HexagonProps {
 
 const HEX_CLIP = "polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)";
 
-const LEFT_CHARACTER_CLIP = "polygon(0% 10%, 10% 0%, 90% 0%, 100% 10%, 100% 90%, 90% 100%, 10% 100%, 0% 90%)";
+// const LEFT_CHARACTER_CLIP = "polygon(0% 10%, 10% 0%, 90% 0%, 100% 10%, 100% 90%, 90% 100%, 10% 100%, 0% 90%)";
 
 export function Hexagon({
     children, 

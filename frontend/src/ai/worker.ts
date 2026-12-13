@@ -1,16 +1,17 @@
 import { env, pipeline, TextStreamer } from "@huggingface/transformers";
+import type { TextGenerationPipeline, ProgressInfo } from "@huggingface/transformers";
 
 env.useBrowserCache = true;
 
 const MODEL: string = "HuggingFaceTB/SmolLM2-360M-Instruct";
-let generator: any = null;
+let generator: TextGenerationPipeline | null = null;
 
 async function loadAI() {
     try {
         generator = await pipeline("text-generation", MODEL, {
             dtype: "q4",
             device: ("gpu" in navigator) ? "webgpu" : "wasm",
-            progress_callback: (info: any) => {
+            progress_callback: (info: ProgressInfo) => {
                 if (info.status === "progress" && info.progress) { 
                     self.postMessage({ type: "progress", progress: Math.round(info.progress), file: info.file });
                 }
@@ -21,12 +22,13 @@ async function loadAI() {
         self.postMessage({ type: "ready" });
     }
 
-    catch (e: any) {
+    catch (e: unknown) {
+        if (!(e instanceof Error)) { self.postMessage({ type: "error", error: "Error: Unknown Error"}); return; }
         self.postMessage({ type: "error", error: e.message || "Error: Failed to Load the AI Model"});
     }
 }
 
-async function generateAIContent(prompt: any) {
+async function generateAIContent(prompt: string | null) {
     if (!generator) { self.postMessage({ type: "error", error: "Error: AI Model Not Loaded"}); return; }
 
     try {
@@ -46,7 +48,8 @@ async function generateAIContent(prompt: any) {
         self.postMessage({ type: "done", text: streamedText });
     }
 
-    catch (e: any) {
+    catch (e: unknown) {
+        if (!(e instanceof Error)) { self.postMessage({ type: "error", error: "Error: Unknown Error"}); return; }
         self.postMessage({ type: "error", error: e.message || "Error: Failed to Generate Content"});
     }
 }

@@ -1,14 +1,11 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useGlobalStore } from "./GlobalStore";
 import "./ClientScreen.css";
 
-export default function ClientScreen() {
+export default function ClientScreen({ clientId }: { clientId?: number }) {
   const navigate = useNavigate();
   const {
-  clientId,
-  characters,
-  messages,
   addCharacter,
   addMessage,
   queue,
@@ -22,17 +19,12 @@ export default function ClientScreen() {
   const gameOver = hullIntegrity <= 0 || hullIntegrity >= 12;
   const won = hullIntegrity >= 12;
 
-  // Already set after a page refresh, so the player does not have to start over
-  const savedCharacter = characters.find((c) => c.clientId === clientId);
-
-  const [mode, setMode] = useState<"create" | "preview" | "roll" | "chat">(
-    savedCharacter ? "chat" : "create"
-  );
+  const [mode, setMode] = useState<"create" | "preview" | "roll" | "chat">("create");
   const [actionMethod, setActionMethod] = useState<"lasers" | "feelings">("lasers");
   const [showHelpOptions, setShowHelpOptions] = useState(false);
   const [helpTopic, setHelpTopic] = useState<"aptitude" | "style" | "role" | null>(null);
 
-  const [character, setCharacter] = useState(savedCharacter ?? {
+  const [character, setCharacter] = useState({
     name: "",
     style: "",
     class: "",
@@ -41,12 +33,6 @@ export default function ClientScreen() {
   });
 
   const [text, setText] = useState("");
-  const historyEnd = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    historyEnd.current?.scrollIntoView({ block: "nearest" });
-  }, [messages, mode]);
-
   const [showStats, setShowStats] = useState(false);
   const [triedPreview, setTriedPreview] = useState(false);
 
@@ -490,17 +476,7 @@ const handleUndoHelp = () => {
         <div style={styles.topIcon} onClick={() => setShowStats(!showStats)}>≡</div>
       </div>
 
-      <div style={styles.historyBox}>
-        {messages.map((m, i) => (
-          <div key={i} style={styles.historyLine}>
-            <strong>{m.from.startsWith("client")
-              ? characters.find((c) => c.clientId === Number(m.from.slice(6)))?.name ?? m.from
-              : "GM"}:</strong>{" "}
-            {m.text}
-          </div>
-        ))}
-        <div ref={historyEnd} />
-      </div>
+      <div style={styles.historyBox}></div>
 
       <div style={styles.queueStatus}>
   {!isInQueue && (
@@ -808,10 +784,6 @@ const styles = {
     backgroundColor: "#111",
     borderTop: "2px solid #4CC9A3",
     borderBottom: "2px solid #4CC9A3",
-  },
-  historyLine: {
-    color: "#FFF",
-    marginBottom: "8px",
   },
   actionRow: {
     display: "flex",

@@ -5,48 +5,52 @@ import { useGlobalStore } from "./GlobalStore";
 export default function SessionLobby() {
   const {
     createHost,
-    joinHostByCode
+    joinHostByCode,
+    hostClients,
+    markClientJoined
   } = useGlobalStore();
 
   const [hostName, setHostName] = useState("");
   const [joinCode, setJoinCode] = useState("");
   const [nameError, setNameError] = useState("");
   const [codeError, setCodeError] = useState("");
-  const [busy, setBusy] = useState(false);
 
   const navigate = useNavigate();
 
   // Create a host and navigate to HostScreen
-  const handleCreateHost = async () => {
+  const handleCreateHost = () => {
     if (!hostName.trim()) {
       setNameError("Please enter a name for the lobby.");
       return;
     }
 
-    setBusy(true);
-    try {
-      await createHost(hostName);
-      navigate("/host-setup");
-    } catch (error) {
-      setNameError((error as Error).message);
-      setBusy(false);
-    }
+    const newHost = createHost(hostName);
+    navigate("/host-setup");
   };
 
   // Join a host using a join code
-  const handleJoinByCode = async () => {
+  const handleJoinByCode = () => {
     if (!joinCode.trim()) {
       setCodeError("Please enter a join code.");
       return;
     }
 
-    setBusy(true);
-    try {
-      await joinHostByCode(joinCode);
-      navigate("/client");
-    } catch (error) {
-      setCodeError((error as Error).message);
-      setBusy(false);
+    const host = joinHostByCode(joinCode);
+    if (!host) {
+      alert("Invalid join code");
+      return;
+    }
+
+    const status = hostClients[host.id] || { client1: false, client2: false };
+
+    if (!status.client1) {
+      markClientJoined(host.id, 1);
+      navigate("/client1");
+    } else if (!status.client2) {
+      markClientJoined(host.id, 2);
+      navigate("/client2");
+    } else {
+      alert("Session full");
     }
   };
 
@@ -70,7 +74,7 @@ export default function SessionLobby() {
 
         {codeError && <div style={styles.error}>{codeError}</div>}
 
-        <button style={styles.button} onClick={handleJoinByCode} disabled={busy}>
+        <button style={styles.button} onClick={handleJoinByCode}>
           Join
         </button>
       </div>
@@ -91,7 +95,7 @@ export default function SessionLobby() {
 
         {nameError && <div style={styles.error}>{nameError}</div>}
 
-        <button style={styles.button} onClick={handleCreateHost} disabled={busy}>
+        <button style={styles.button} onClick={handleCreateHost}>
           Create
         </button>
       </div>

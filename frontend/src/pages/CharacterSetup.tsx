@@ -1,10 +1,12 @@
 import { useNavigate } from "react-router";
 import /*React,*/ { useState } from "react";
 import { CLASS_AREA, Hexagon } from "../components/CharacterSetupComponents.tsx"
+import { useGlobalStore } from "../session/GlobalStore";
 
 function CharacterSetup(){
 
 const navigate = useNavigate();
+const { addCharacter } = useGlobalStore();
 
 const [roleName, setRoleName] = useState(false);
 
@@ -73,7 +75,7 @@ const [character, setCharacter] = useState({
         <CLASS_AREA>
             <h1>Character Setup</h1>            
             <div> {character.name} {character.class} {character.style}</div>
-            <button onClick={() => navigate("/playergameplay")}>
+            <button onClick={() => { addCharacter(character); navigate("/playergameplay"); }}>
                 Join Campaign
             </button>
         </CLASS_AREA>

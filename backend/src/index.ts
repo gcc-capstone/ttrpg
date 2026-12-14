@@ -18,7 +18,7 @@ import { DurableObject } from "cloudflare:workers";
 const MAX_PLAYERS = 6;
 const ROOM_LIFETIME_MS = 24 * 60 * 60 * 1000;
 
-// Close codes the frontend understands (see ui-prototype/src/room.ts)
+// Close codes the frontend understands (see frontend/src/session/room.ts)
 const CLOSE_REPLACED = 4001;
 const CLOSE_FORBIDDEN = 4003;
 const CLOSE_NOT_FOUND = 4004;

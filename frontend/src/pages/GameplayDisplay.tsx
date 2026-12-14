@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router";
 import { useState } from "react";
 import { useAIGM } from "../hooks/useAIGM";
+import SessionPanel from "../session/SessionPanel";
 
 function GameplayDisplay(){
 
@@ -40,6 +41,8 @@ function GameplayDisplay(){
             {error && ( <div>{ error }</div> )}
         
             {text && ( <section>{ text }</section> )}
+
+            <SessionPanel />
         </main>
     );
 }

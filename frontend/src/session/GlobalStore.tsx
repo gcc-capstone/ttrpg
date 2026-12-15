@@ -14,6 +14,7 @@ export type Character = {
 export type Message = {
   from: string; // gm, client1, client2, ...
   text: string;
+  senderName?: string; // only on messages restored from a saved game, where client numbers no longer match
 };
 
 export type HostSession = {
@@ -31,11 +32,13 @@ export type QueueMember = {
 };
 
 export type Scenario = {
+  gameName: string;
   threat: string;
   goal: string;
   objectItem: string;
   consequence: string;
   notes: string;
+  tone: string;
   playerCount: number;
   maturity: string;
   difficulty: string;
@@ -51,6 +54,9 @@ type SharedState = {
   scenario: Scenario;
   hullIntegrity: number;
 };
+
+// What a new session can start with, e.g. from the creation wizard or a saved game
+type InitialGame = Partial<Pick<SharedState, "scenario" | "characters" | "messages">>;
 
 type Action =
   | { type: "add-character"; character: Character }
@@ -81,7 +87,7 @@ type Store = {
   setScenario: (s: Scenario) => void;
 
   // Both reject with a message that can be shown to the user
-  createHost: (name: string) => Promise<HostSession>;
+  createHost: (name: string, initial?: InitialGame) => Promise<HostSession>;
   joinHostByCode: (code: string) => Promise<HostSession>;
 
   enterQueue: (member: QueueMember) => void;
@@ -107,11 +113,13 @@ const INITIAL_STATE: SharedState = {
   messages: [],
   queue: [],
   scenario: {
+    gameName: "",
     threat: "",
     goal: "",
     objectItem: "",
     consequence: "",
     notes: "",
+    tone: "",
     playerCount: 4,
     maturity: "Teen",
     difficulty: "Normal",
@@ -317,24 +325,27 @@ export function GlobalStoreProvider({ children }: { children: React.ReactNode })
     else connection.current?.send("ACTION", action);
   };
 
-  const startSession = (newSession: Session) => {
+  const startSession = (newSession: Session, initial?: InitialGame) => {
     setNotice("");
-    setShared(INITIAL_STATE);
+    setShared({ ...INITIAL_STATE, ...initial });
     setSession(newSession);
     return newSession.host;
   };
 
-  const createHost = async (name: string): Promise<HostSession> => {
+  const createHost = async (name: string, initial?: InitialGame): Promise<HostSession> => {
     const room = await createRoom().catch(() => {
       throw new Error("Could not reach the server. Please try again.");
     });
     // Leave the old session first so its state is not sent to the new room
     setSession(null);
     await connect(room);
-    return startSession({
-      room,
-      host: { id: room.code, name, code: room.code, createdAt: Date.now() },
-    });
+    return startSession(
+      {
+        room,
+        host: { id: room.code, name, code: room.code, createdAt: Date.now() },
+      },
+      initial
+    );
   };
 
   const joinHostByCode = async (joinCode: string): Promise<HostSession> => {

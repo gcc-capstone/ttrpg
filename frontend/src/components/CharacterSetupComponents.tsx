@@ -21,13 +21,19 @@ interface HexagonProps {
     onClick?: () => void;
 }
 
+interface HexGridProps{
+    children?: React.ReactNode;
+    gap?: string;
+    maxWidth?: string;
+} 
+
 const HEX_CLIP = "polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)";
 
 // const LEFT_CHARACTER_CLIP = "polygon(0% 10%, 10% 0%, 90% 0%, 100% 10%, 100% 90%, 90% 100%, 10% 100%, 0% 90%)";
 
 export function Hexagon({
     children, 
-    width = 120,
+    width,
     height = 138,
     borderWidth = 3,
     borderBackground = "linear-gradient(180deg, #56d3f7 0%, #3aa0e0 55%, #2a6db8 100%)",
@@ -37,29 +43,34 @@ export function Hexagon({
     onClick,
 }: HexagonProps) {
     const outerStyle: React.CSSProperties = {
-        width: `${width}px`,
-        height: `${height}px`,
+        width: width ? `${width}px`: "100%",
+        aspectRatio: "120/100",
+        padding: `${borderWidth}px`,
+        boxSizing: "border-box",
         background: borderBackground,
-        clipPath: HEX_CLIP,
+        clipPath: LEFT_CHARACTER_CLIP,
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
     };
 
     const innerStyle: React.CSSProperties = {
-        width: `${width - borderWidth * 2}px`,
-        height: `${height - borderWidth * 2}px`,
+        width: "100%",
+        height: "100%",
+        padding: "0 18px",
+        boxSizing: "border-box",
         background: innerBackground,
-        clipPath: HEX_CLIP,
+        clipPath: LEFT_CHARACTER_CLIP,
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
         color: textColor, 
-        fontSize: "24px",
+        fontSize: "16px",
         fontWeight: 800,
         letterSpacing: "4px",
         textTransform: "uppercase",
         textShadow: textShadow,
+        whiteSpace: "nowrap",
         userSelect: "none",
     };
 
@@ -71,7 +82,6 @@ export function Hexagon({
                 style={{
                     ...outerStyle,
                     border: "none",
-                    padding: 0,
                     cursor: "pointer",
                 }}
             >
@@ -89,7 +99,6 @@ export function Hexagon({
 
 export function CLASS_AREA({
     position = "relative",
-    padding = "40px 56px",
     background = "radial-gradient(ellipse at center, #0c3a5e 0%, #04121f 100%)",
     color = "#cfefff",
     overflow = "hidden",
@@ -97,10 +106,10 @@ export function CLASS_AREA({
 }: ClassAreaProps){
     const pageBackground: React.CSSProperties = {
         position,
-        padding,
         background,
         color,
         overflow,
+        height: "100dvh",
     };
 
     return(
@@ -108,4 +117,21 @@ export function CLASS_AREA({
             {children}
         </div>
     )
+}
+
+export function HexGrid({
+    children, 
+    gap = "24px 100px",
+    maxWidth = "600px",
+}: HexGridProps) {
+    const gridStyle: React.CSSProperties = {
+        display: "grid",
+        gridTemplateColumns: "repeat(2, 1fr)",
+        width: "fit-content",
+        gap, maxWidth, 
+        margin: "0 auto", 
+        justifyItems: "center",
+    };
+
+    return <div style={gridStyle}>{children}</div>
 }

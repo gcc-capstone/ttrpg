@@ -1,0 +1,2 @@
+# Over the 25 MiB Cloudflare file limit. Not needed: the AI library loads it from its CDN.
+*.wasm

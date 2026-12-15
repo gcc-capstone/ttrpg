@@ -3,6 +3,14 @@ import React, { useState } from "react";
 import { CLASS_AREA, Hexagon, HexGrid } from "../components/CharacterSetupComponents.tsx"
 
 type Step = "role" | "style" | "summary";
+import /*React,*/ { useState } from "react";
+import { CLASS_AREA, Hexagon } from "../components/CharacterSetupComponents.tsx"
+import { useGlobalStore } from "../session/GlobalStore";
+
+function CharacterSetup(){
+
+const navigate = useNavigate();
+const { addCharacter } = useGlobalStore();
 
 const ROLES = ["Soldier", "Doctor", "Envoy", "Engineer", "Explorer", "Pilot", "Scientist"];
 
@@ -77,6 +85,13 @@ function CharacterSetup(){
                     </>
                 )}
             </CLASS_AREA>
+        <CLASS_AREA>
+            <h1>Character Setup</h1>            
+            <div> {character.name} {character.class} {character.style}</div>
+            <button onClick={() => { addCharacter(character); navigate("/playergameplay"); }}>
+                Join Campaign
+            </button>
+        </CLASS_AREA>
     );
 }
 

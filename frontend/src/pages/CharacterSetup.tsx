@@ -1,16 +1,9 @@
 import { useNavigate } from "react-router";
 import React, { useState } from "react";
 import { CLASS_AREA, Hexagon, HexGrid } from "../components/CharacterSetupComponents.tsx"
-
-type Step = "role" | "style" | "summary";
-import /*React,*/ { useState } from "react";
-import { CLASS_AREA, Hexagon } from "../components/CharacterSetupComponents.tsx"
 import { useGlobalStore } from "../session/GlobalStore";
 
-function CharacterSetup(){
-
-const navigate = useNavigate();
-const { addCharacter } = useGlobalStore();
+type Step = "role" | "style" | "summary";
 
 const ROLES = ["Soldier", "Doctor", "Envoy", "Engineer", "Explorer", "Pilot", "Scientist"];
 
@@ -26,12 +19,13 @@ const theme = {
 function CharacterSetup(){
 
     const navigate = useNavigate();
+    const { addCharacter } = useGlobalStore();
 
     const [step, setStep] = useState<Step>("role");
 
     const [character, setCharacter] = useState({
         name: "",
-        charStyle: "",
+        style: "",
         class: "",
         number: 2,
         background: "",
@@ -66,7 +60,7 @@ function CharacterSetup(){
                                 key={style}
                                 {...theme}
                                 onClick={() => {
-                                    setCharacter((prev) => ({ ...prev, charStyle: style}))
+                                    setCharacter((prev) => ({ ...prev, style: style}))
                                     setStep("summary");
                                 }}
                                 >
@@ -80,18 +74,11 @@ function CharacterSetup(){
                 {step === "summary" && (
                     <>
                         <h1>Character Setup</h1>           
-                        <div style={styles.centerHex}> {character.name} {character.class} {character.charStyle}</div>
-                        <Hexagon width={200} onClick={() => navigate("/playergameplay")}> Join Campaign </Hexagon> 
+                        <div style={styles.centerHex}> {character.name} {character.class} {character.style}</div>
+                        <Hexagon width={200} onClick={() => { addCharacter(character); navigate("/playergameplay"); }}> Join Campaign </Hexagon> 
                     </>
                 )}
             </CLASS_AREA>
-        <CLASS_AREA>
-            <h1>Character Setup</h1>            
-            <div> {character.name} {character.class} {character.style}</div>
-            <button onClick={() => { addCharacter(character); navigate("/playergameplay"); }}>
-                Join Campaign
-            </button>
-        </CLASS_AREA>
     );
 }
 

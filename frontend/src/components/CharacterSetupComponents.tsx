@@ -27,14 +27,13 @@ interface HexGridProps{
     maxWidth?: string;
 } 
 
-const HEX_CLIP = "polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)";
+// const HEX_CLIP = "polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)";
 
-// const LEFT_CHARACTER_CLIP = "polygon(0% 10%, 10% 0%, 90% 0%, 100% 10%, 100% 90%, 90% 100%, 10% 100%, 0% 90%)";
+const LEFT_CHARACTER_CLIP = "polygon(0% 10%, 10% 0%, 90% 0%, 100% 10%, 100% 90%, 90% 100%, 10% 100%, 0% 90%)";
 
 export function Hexagon({
     children, 
     width,
-    height = 138,
     borderWidth = 3,
     borderBackground = "linear-gradient(180deg, #56d3f7 0%, #3aa0e0 55%, #2a6db8 100%)",
     innerBackground = "radial-gradient(circle at center, #144970 0%, #092238 65%, #051424 100%)",

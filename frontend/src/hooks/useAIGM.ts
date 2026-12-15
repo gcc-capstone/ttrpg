@@ -1,4 +1,5 @@
 import { useRef, useState, useEffect, useCallback } from "react";
+import type { Scenario } from "../session/GlobalStore";
 
 export type AIStatus = "idle" | "loading" | "ready" | "generating" | "error";
 
@@ -58,12 +59,12 @@ export function useAIGM() {
         workerPointer.current.postMessage({ type: "load" });
     }, [status]);
 
-    const generateAIContent = useCallback((prompt: string | null) => {
+    const generateAIContent = useCallback((prompt: string | null, scenario: Scenario) => {
         if (!workerPointer.current || status !== "ready") { return; }
 
         setText("");
         setStatus("generating");
-        workerPointer.current.postMessage({ type: "generate", prompt });
+        workerPointer.current.postMessage({ type: "generate", prompt, scenario });
     }, [status]);
 
     return { status, progress, text, error, loadAI, generateAIContent };

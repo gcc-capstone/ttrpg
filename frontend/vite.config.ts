@@ -14,6 +14,7 @@ export default defineConfig({
     VitePWA({ registerType: "autoUpdate", workbox: { maximumFileSizeToCacheInBytes: 30 * 1024 * 1024, globPatterns: ["**/*.{js, css, html, ico, png, svg, wasm}"]}})
   ],
 
-  server: { headers: { "Cross-Origin-Opener-Policy": "same-origin", "Cross-Origin-Embedder-Policy": "credentialless" } },
+  // Send relay requests to the Worker started by `npm run dev` in backend
+  server: { proxy: { "/rooms": { target: "http://localhost:8787", ws: true } }, headers: { "Cross-Origin-Opener-Policy": "same-origin", "Cross-Origin-Embedder-Policy": "credentialless" } },
   preview: { headers: { "Cross-Origin-Opener-Policy": "same-origin", "Cross-Origin-Embedder-Policy": "credentialless" } }
 })

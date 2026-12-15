@@ -57,7 +57,7 @@ function GameplayDisplay(){
                 <div>
                     <input type = "text" value = { userPrompt ? userPrompt : "" } onChange = {(e) => setUserPrompt(e.target.value)}  placeholder = "..."/>
 
-                    <button onClick = { () => generateAIContent(userPrompt) } disabled = { status === "generating" }>
+                    <button onClick = { () => generateAIContent(userPrompt, scenario) } disabled = { status === "generating" }>
                         { status === "generating" ? "Generating..." : "Generate Content" }
                     </button>
                 </div>

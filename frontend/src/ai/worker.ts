@@ -1,5 +1,5 @@
 import { env, pipeline, TextStreamer } from "@huggingface/transformers";
-import { useGlobalStore } from "../session/GlobalStore"
+import type { Scenario } from "../session/GlobalStore"
 import type { TextGenerationPipeline, ProgressInfo } from "@huggingface/transformers";
 
 env.useBrowserCache = true;
@@ -29,10 +29,8 @@ async function loadAI() {
     }
 }
 
-async function generateAIContent(prompt: string | null) {
+async function generateAIContent(prompt: string | null, scenario: Scenario) {
     if (!generator) { self.postMessage({ type: "error", error: "Error: AI Model Not Loaded"}); return; }
-
-    const { scenario } = useGlobalStore();
 
     try {
         const messages = [
@@ -59,10 +57,10 @@ async function generateAIContent(prompt: string | null) {
 }
 
 async function AIHandling(event: MessageEvent) {
-    const { type, prompt } = event.data;
+    const { type, prompt, scenario } = event.data;
 
     if (type === "load") { loadAI(); }
-    if (type === "generate") { generateAIContent(prompt); }
+    if (type === "generate") { generateAIContent(prompt, scenario); }
 }
 
 self.addEventListener("message", AIHandling)

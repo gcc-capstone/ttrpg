@@ -31,11 +31,13 @@ export type QueueMember = {
 };
 
 export type Scenario = {
+  gameName: string;
   threat: string;
   goal: string;
   objectItem: string;
   consequence: string;
   notes: string;
+  tone: string;
   playerCount: number;
   maturity: string;
   difficulty: string;
@@ -81,7 +83,7 @@ type Store = {
   setScenario: (s: Scenario) => void;
 
   // Both reject with a message that can be shown to the user
-  createHost: (name: string) => Promise<HostSession>;
+  createHost: (name: string, scenario?: Scenario) => Promise<HostSession>;
   joinHostByCode: (code: string) => Promise<HostSession>;
 
   enterQueue: (member: QueueMember) => void;
@@ -107,11 +109,13 @@ const INITIAL_STATE: SharedState = {
   messages: [],
   queue: [],
   scenario: {
+    gameName: "",
     threat: "",
     goal: "",
     objectItem: "",
     consequence: "",
     notes: "",
+    tone: "",
     playerCount: 4,
     maturity: "Teen",
     difficulty: "Normal",
@@ -317,24 +321,27 @@ export function GlobalStoreProvider({ children }: { children: React.ReactNode })
     else connection.current?.send("ACTION", action);
   };
 
-  const startSession = (newSession: Session) => {
+  const startSession = (newSession: Session, scenario?: Scenario) => {
     setNotice("");
-    setShared(INITIAL_STATE);
+    setShared(scenario ? { ...INITIAL_STATE, scenario } : INITIAL_STATE);
     setSession(newSession);
     return newSession.host;
   };
 
-  const createHost = async (name: string): Promise<HostSession> => {
+  const createHost = async (name: string, scenario?: Scenario): Promise<HostSession> => {
     const room = await createRoom().catch(() => {
       throw new Error("Could not reach the server. Please try again.");
     });
     // Leave the old session first so its state is not sent to the new room
     setSession(null);
     await connect(room);
-    return startSession({
-      room,
-      host: { id: room.code, name, code: room.code, createdAt: Date.now() },
-    });
+    return startSession(
+      {
+        room,
+        host: { id: room.code, name, code: room.code, createdAt: Date.now() },
+      },
+      scenario
+    );
   };
 
   const joinHostByCode = async (joinCode: string): Promise<HostSession> => {

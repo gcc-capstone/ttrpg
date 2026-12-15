@@ -1,4 +1,4 @@
-import { GameSettings } from "../types";
+import type { GameSettings } from "../GameSettings";
 
 type Props = {
   settings: GameSettings;

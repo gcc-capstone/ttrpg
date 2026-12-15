@@ -14,6 +14,7 @@ export type Character = {
 export type Message = {
   from: string; // gm, client1, client2, ...
   text: string;
+  senderName?: string; // only on messages restored from a saved game, where client numbers no longer match
 };
 
 export type HostSession = {
@@ -54,6 +55,9 @@ type SharedState = {
   hullIntegrity: number;
 };
 
+// What a new session can start with, e.g. from the creation wizard or a saved game
+type InitialGame = Partial<Pick<SharedState, "scenario" | "characters" | "messages">>;
+
 type Action =
   | { type: "add-character"; character: Character }
   | { type: "add-message"; message: Message }
@@ -83,7 +87,7 @@ type Store = {
   setScenario: (s: Scenario) => void;
 
   // Both reject with a message that can be shown to the user
-  createHost: (name: string, scenario?: Scenario) => Promise<HostSession>;
+  createHost: (name: string, initial?: InitialGame) => Promise<HostSession>;
   joinHostByCode: (code: string) => Promise<HostSession>;
 
   enterQueue: (member: QueueMember) => void;
@@ -321,14 +325,14 @@ export function GlobalStoreProvider({ children }: { children: React.ReactNode })
     else connection.current?.send("ACTION", action);
   };
 
-  const startSession = (newSession: Session, scenario?: Scenario) => {
+  const startSession = (newSession: Session, initial?: InitialGame) => {
     setNotice("");
-    setShared(scenario ? { ...INITIAL_STATE, scenario } : INITIAL_STATE);
+    setShared({ ...INITIAL_STATE, ...initial });
     setSession(newSession);
     return newSession.host;
   };
 
-  const createHost = async (name: string, scenario?: Scenario): Promise<HostSession> => {
+  const createHost = async (name: string, initial?: InitialGame): Promise<HostSession> => {
     const room = await createRoom().catch(() => {
       throw new Error("Could not reach the server. Please try again.");
     });
@@ -340,7 +344,7 @@ export function GlobalStoreProvider({ children }: { children: React.ReactNode })
         room,
         host: { id: room.code, name, code: room.code, createdAt: Date.now() },
       },
-      scenario
+      initial
     );
   };
 

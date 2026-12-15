@@ -30,15 +30,15 @@ export default function SessionPanel() {
 
             <h3>Players</h3>
             <ul>
-                {characters.map((c) => (
-                    <li key={c.clientId}>{playerName(c.clientId)}: {c.style} {c.class}</li>
+                {characters.map((c, i) => (
+                    <li key={c.clientId ?? `saved-${i}`}>{playerName(c.clientId)}: {c.style} {c.class}</li>
                 ))}
             </ul>
 
             <h3>Chat</h3>
             <div role="log">
                 {messages.map((m, i) => (
-                    <p key={i}><strong>{senderName(m.from)}:</strong> {m.text}</p>
+                    <p key={i}><strong>{m.senderName ?? senderName(m.from)}:</strong> {m.text}</p>
                 ))}
             </div>
             <form onSubmit={handleSend}>

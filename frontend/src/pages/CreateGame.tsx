@@ -19,7 +19,7 @@ import "../components/game-creation/CreateGame.css";
 
 const LAST_STEP = 7;
 
-// Game Settings
+// The wizard's settings, in the shape the shared session state uses.
 function toScenario(settings: GameSettings): Scenario {
   return {
     gameName: settings.gameName.trim(),
@@ -76,7 +76,7 @@ export default function CreateGame() {
     setError("");
 
     try {
-      await createHost(settings.gameName.trim(), toScenario(settings));
+      await createHost(settings.gameName.trim(), { scenario: toScenario(settings) });
       navigate("/displaygameplay");
     } catch (e) {
       setError((e as Error).message);

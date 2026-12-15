@@ -2,6 +2,7 @@ import { useNavigate } from "react-router";
 import { useState } from "react";
 import { useAIGM } from "../hooks/useAIGM";
 import SessionPanel from "../session/SessionPanel";
+import ScenarioSummary from "../session/ScenarioSummary";
 
 function GameplayDisplay(){
 
@@ -43,6 +44,7 @@ function GameplayDisplay(){
             {text && ( <section>{ text }</section> )}
 
             <SessionPanel />
+            <ScenarioSummary />
         </main>
     );
 }
